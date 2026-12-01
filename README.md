@@ -242,6 +242,18 @@ Raport ma priorytety (Krytyczne → Niskie), szybkie wygrane z miernikami, gotow
 
 ---
 
+## Authors and contributors
+
+| | Role |
+|---|---|
+| **Azad Karipody Hamza** | Author and maintainer |
+| **[DigiCyfr](https://github.com/digicyfr)** | Development, Polish SEO practice |
+| **Cyfr sp. z o.o.** (Poland) | Publisher and copyright holder |
+
+*Autorzy: Azad Karipody Hamza, DigiCyfr, Cyfr sp. z o.o. (Polska).*
+
+Contributions are welcome: open an issue or a pull request.
+
 ## Credits
 
 - Inspired by [claude-seo](https://github.com/AgriciDaniel/claude-seo) by AgriciDaniel (MIT): the idea of running checks in code, backing every finding with evidence, and ending with an action plan.
@@ -249,4 +261,4 @@ Raport ma priorytety (Krytyczne → Niskie), szybkie wygrane z miernikami, gotow
 
 ## License
 
-[MIT](LICENSE) © DigiCyfr
+[MIT](LICENSE) © 2026 Azad Karipody Hamza, DigiCyfr, Cyfr sp. z o.o. (Poland)

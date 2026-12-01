@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "digicyfr-polish-seo",
   "owner": {
-    "name": "DigiCyfr",
+    "name": "DigiCyfr (Cyfr sp. z o.o.)",
     "url": "https://github.com/digicyfr"
   },
   "metadata": {
@@ -14,12 +14,18 @@
       "source": "./",
       "description": "Polish-market SEO: inflection and city cases, KRS/NIP/REGON with register lookup, Omnibus, RODO cookies, BLIK, Allegro/Ceneo, local directories, reports in Polish.",
       "author": {
-        "name": "DigiCyfr",
+        "name": "Azad Karipody Hamza, DigiCyfr, Cyfr sp. z o.o.",
         "url": "https://github.com/digicyfr"
       },
       "category": "marketing",
       "homepage": "https://github.com/digicyfr/polish-seo-skill",
-      "keywords": ["seo", "polish", "poland", "local-seo", "ecommerce"]
+      "keywords": [
+        "seo",
+        "polish",
+        "poland",
+        "local-seo",
+        "ecommerce"
+      ]
     }
   ]
 }
