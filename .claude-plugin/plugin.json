@@ -1,0 +1,13 @@
+{
+  "name": "seo-pl",
+  "version": "0.2.0",
+  "description": "Polish-market SEO for Claude: Polish keyword inflection and city cases, KRS/NIP/REGON checks with official register lookup, Omnibus prices, RODO cookie consent, BLIK and Polish e-commerce, local directories, and client-ready reports in Polish.",
+  "author": {
+    "name": "DigiCyfr",
+    "url": "https://github.com/digicyfr"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/digicyfr/polish-seo-skill",
+  "repository": "https://github.com/digicyfr/polish-seo-skill",
+  "keywords": ["seo", "polish", "poland", "pozycjonowanie", "audyt-seo", "local-seo", "ecommerce", "omnibus", "krs", "blik"]
+}

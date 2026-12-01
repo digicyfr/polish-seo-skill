@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: location-pages-tricky-cities
+expected_outcome: |
+  Six location pages with ASCII slugs and grammatically correct Polish city forms (w Łodzi, w Bielsku-Białej, w Zielonej Górze, w Gorzowie Wielkopolskim, w Kielcach, w Jeleniej Górze), plus a warning that pages differing only by city name are thin/doorway content and need unique local content.

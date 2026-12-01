@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: shop-fixture-planted-issues
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A prioritised Polish-language audit of the three saved pages that finds the planted problems: invalid NIP checksum, missing KRS/registry court/share capital for an sp. z o.o., sale price without the Omnibus 30-day lowest price, wrong city case "w Kraków", lang="en", JSON-LD priceCurrency "zł", no BLIK, pre-ticked newsletter consent, outdated EU ODR link, no returns/withdrawal information, Polish diacritics and uppercase/underscore in URL slugs, and GA4 firing without a Consent Mode default.

@@ -1,0 +1,3 @@
+home.html               = https://kwiaciarnia-rozana.test/
+produkt.html            = https://kwiaciarnia-rozana.test/produkt/bukiet-roz-czerwonych/
+kwiaciarnia-krakow.html = https://kwiaciarnia-rozana.test/kwiaciarnia-kraków/

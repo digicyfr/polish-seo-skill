@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: keyword-grouping-city-cases
+expected_outcome: |
+  Keywords are grouped by topic so that inflected and word-order variants (fryzjer Kraków / fryzjer w Krakowie / fryzjerzy Kraków; koloryzacja / koloryzacji) fall in the same group with summed volumes; it proposes one page per topic (not per inflected form), uses correct Polish city cases (w Krakowie) in suggested titles and H1s, and handles the district (Podgórze) and 'blisko mnie' sensibly (GBP/local pack rather than a separate page).

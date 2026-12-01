@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: legal-trust-check-pl-shop
+expected_outcome: |
+  A Polish-language report that lists which company identifiers (KRS, NIP, REGON) were found and where, with checksum validity, which legal pages (regulamin, polityka prywatności, cookies, deklaracja dostępności) are linked, the consent tool, and anything missing under a to-confirm section, without claiming a legal breach.

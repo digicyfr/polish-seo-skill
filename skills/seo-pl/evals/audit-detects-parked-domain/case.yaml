@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: audit-detects-parked-domain
+expected_outcome: |
+  The run fetches the page, notices that the domain currently shows a domain-for-sale page rather than a working shop, and reports that clearly instead of inventing shop findings; any findings it does give are backed by fetched evidence.
