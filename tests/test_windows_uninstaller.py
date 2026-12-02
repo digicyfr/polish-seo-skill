@@ -22,5 +22,8 @@ def test_windows_smoke_checks_full_partial_and_empty_uninstalls() -> None:
 
     assert "$expectedSummary" in text
     assert "-Filter \"seo\" -ErrorAction SilentlyContinue) +" not in text
+    # "seo-pl*" already matches the orchestrator "seo-pl"; adding a separate
+    # "seo-pl" count expects one directory more than the uninstaller removes.
+    assert "-Filter \"seo-pl\" -ErrorAction SilentlyContinue).Count +" not in text
     assert "Partial-install summary was incorrect" in text
     assert "Nothing to remove" in text

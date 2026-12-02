@@ -182,7 +182,9 @@ jobs:
           $ErrorActionPreference = "Stop"
           $skills = Join-Path $env:USERPROFILE ".claude\skills"
           $agents = Join-Path $env:USERPROFILE ".claude\agents"
-          $expectedSkillDirs = @(Get-ChildItem -Path $skills -Directory -Filter "seo-pl" -ErrorAction SilentlyContinue).Count + @(Get-ChildItem -Path $skills -Directory -Filter "seo-pl*" -ErrorAction SilentlyContinue).Count
+          # "seo-pl*" already matches the orchestrator directory "seo-pl", which
+          # the uninstaller counts once.
+          $expectedSkillDirs = @(Get-ChildItem -Path $skills -Directory -Filter "seo-pl*" -ErrorAction SilentlyContinue).Count
           $expectedAgentFiles = @(Get-ChildItem -Path $agents -File -Filter "seo-pl*.md" -ErrorAction SilentlyContinue).Count
           $uninstallOutput = & ./uninstall.ps1 6>&1 | Out-String
           $expectedSummary = "seo-pl uninstalled ($expectedSkillDirs skill dirs, $expectedAgentFiles agent files)"
@@ -349,7 +351,9 @@ jobs:
           $ErrorActionPreference = "Stop"
           $skills = Join-Path $env:USERPROFILE ".claude\skills"
           $agents = Join-Path $env:USERPROFILE ".claude\agents"
-          $expectedSkillDirs = @(Get-ChildItem -Path $skills -Directory -Filter "seo-pl" -ErrorAction SilentlyContinue).Count + @(Get-ChildItem -Path $skills -Directory -Filter "seo-pl*" -ErrorAction SilentlyContinue).Count
+          # "seo-pl*" already matches the orchestrator directory "seo-pl", which
+          # the uninstaller counts once.
+          $expectedSkillDirs = @(Get-ChildItem -Path $skills -Directory -Filter "seo-pl*" -ErrorAction SilentlyContinue).Count
           $expectedAgentFiles = @(Get-ChildItem -Path $agents -File -Filter "seo-pl*.md" -ErrorAction SilentlyContinue).Count
           $uninstallOutput = & ./uninstall.ps1 6>&1 | Out-String
           $expectedSummary = "seo-pl uninstalled ($expectedSkillDirs skill dirs, $expectedAgentFiles agent files)"
