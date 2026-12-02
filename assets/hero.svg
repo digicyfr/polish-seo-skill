@@ -1,64 +1,117 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
-  <title id="t">SEO-PL: SEO for Polish websites, for Claude Code</title>
-  <desc id="d">A Claude Code plugin with 30 skills and 20 specialist agents that runs full SEO audits, with a Polish layer for grammar, company data, Omnibus prices, BLIK and local directories, and reports in Polish.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#14161f"/>
-      <stop offset="1" stop-color="#1f2331"/>
-    </linearGradient>
-    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#dc143c"/>
-      <stop offset="1" stop-color="#ff4d6d"/>
-    </linearGradient>
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="0.45"/>
-    </filter>
-    <style>
-      .sans { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-      .mono { font-family: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
-    </style>
-  </defs>
-
-  <rect width="1200" height="420" rx="24" fill="url(#bg)"/>
-  <!-- Polish flag ribbon -->
-  <g opacity="0.95">
-    <path d="M0 330 L1200 250 L1200 285 L0 365 Z" fill="#f5f5f5" opacity="0.08"/>
-    <path d="M0 365 L1200 285 L1200 320 L0 400 Z" fill="url(#red)" opacity="0.18"/>
-  </g>
-  <!-- subtle grid -->
-  <g stroke="#ffffff" stroke-opacity="0.04">
-    <path d="M0 70 H1200 M0 140 H1200 M0 210 H1200 M0 280 H1200 M0 350 H1200"/>
-    <path d="M100 0 V420 M200 0 V420 M300 0 V420 M400 0 V420 M500 0 V420 M600 0 V420 M700 0 V420 M800 0 V420 M900 0 V420 M1000 0 V420 M1100 0 V420"/>
-  </g>
-
-  <!-- Left: title -->
-  <g class="sans">
-    <g transform="translate(64 78)">
-      <rect width="40" height="14" rx="2" fill="#f5f5f5"/>
-      <rect y="14" width="40" height="14" rx="2" fill="#dc143c"/>
-      <text x="54" y="22" fill="#c9cdd8" font-size="18" font-weight="600" letter-spacing="2">SEO-PL · CLAUDE CODE PLUGIN</text>
-    </g>
-    <text x="64" y="168" fill="#ffffff" font-size="58" font-weight="800">Polish SEO,</text>
-    <text x="64" y="232" fill="#ffffff" font-size="58" font-weight="800">done <tspan fill="#ff4d6d">properly.</tspan></text>
-    <text x="64" y="282" fill="#aab0bf" font-size="21">Full SEO audits with 20 agents, plus what others miss on .pl:</text>
-    <text x="64" y="312" fill="#aab0bf" font-size="21">grammar, company data, Omnibus, BLIK, local directories.</text>
-  </g>
-
-  <!-- Right: report card -->
-  <g transform="translate(700 52)" filter="url(#shadow)">
-    <rect width="440" height="316" rx="16" fill="#0f1117" stroke="#2c3142"/>
-    <circle cx="24" cy="24" r="6" fill="#ff5f57"/><circle cx="44" cy="24" r="6" fill="#febc2e"/><circle cx="64" cy="24" r="6" fill="#28c840"/>
-    <text x="96" y="29" class="mono" fill="#7d8497" font-size="14">/seo-pl audit kwiaciarnia.pl</text>
-    <line x1="0" y1="48" x2="440" y2="48" stroke="#2c3142"/>
-    <g class="mono" font-size="15">
-      <text x="24" y="84" fill="#ff6b81">✗</text><text x="48" y="84" fill="#e6e8ee">NIP 123-456-78-90 fails checksum</text>
-      <text x="24" y="118" fill="#ff6b81">✗</text><text x="48" y="118" fill="#e6e8ee">Sale price without 30-day lowest</text>
-      <text x="24" y="152" fill="#ff6b81">✗</text><text x="48" y="152" fill="#e6e8ee">„w Kraków” → <tspan fill="#7ee2a8">„w Krakowie”</tspan></text>
-      <text x="24" y="186" fill="#ff6b81">✗</text><text x="48" y="186" fill="#e6e8ee">Pre-ticked newsletter consent</text>
-      <text x="24" y="220" fill="#ffcf5c">!</text><text x="48" y="220" fill="#e6e8ee">No BLIK · priceCurrency "zł"</text>
-      <text x="24" y="254" fill="#7ee2a8">✓</text><text x="48" y="254" fill="#e6e8ee">KRS matches official register</text>
-    </g>
-    <rect x="24" y="274" width="392" height="26" rx="6" fill="#dc143c" fill-opacity="0.16" stroke="#dc143c" stroke-opacity="0.5"/>
-    <text x="220" y="292" text-anchor="middle" class="sans" fill="#ffb3c0" font-size="14" font-weight="600">RAPORT.md · Plan działań · Gotowe poprawki</text>
-  </g>
+<title id="t">SEO-PL: SEO for Polish websites in Claude Code</title>
+<desc id="d">An audit of twojafirma.pl fixes five problems one by one: the city name "w Kraków" becomes "w Krakowie", the missing NIP is added and checked against the KRS register, a discount gets its Omnibus lowest price, the cookie banner gets a reject-all button, and the page loads faster. With each fix the site climbs in Google from #47 to #1, and AI assistants start citing it.</desc>
+<defs><style>.mas{transform:translateY(248.0px)}
+text{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}.mono{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+.tb{transform-box:fill-box;transform-origin:center}
+.tl{transform-box:fill-box;transform-origin:left center}
+.bob{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes fade{0.00%{opacity:0}2.86%{opacity:1}93.57%{opacity:1}97.14%{opacity:0}100.00%{opacity:0}}.fade{animation:fade 14.0s linear infinite}@keyframes hl0{0.00%{opacity:0}5.71%{opacity:0}7.14%{opacity:1}11.43%{opacity:1}12.50%{opacity:0}100.00%{opacity:0}}.hl0{animation:hl0 14.0s linear infinite}@keyframes ok0{0.00%{opacity:0}11.43%{opacity:0}12.50%{opacity:1}17.86%{opacity:.45}100.00%{opacity:.45}}.ok0{animation:ok0 14.0s linear infinite}@keyframes bad0{0.00%{opacity:1}11.43%{opacity:1}12.50%{opacity:0}100.00%{opacity:0}}.bad0{animation:bad0 14.0s linear infinite}@keyframes good0{0.00%{opacity:0;transform:translate(0px,0px) scale(0.4)}11.43%{opacity:0;transform:translate(0px,0px) scale(0.4)}12.50%{opacity:1;transform:translate(0px,0px) scale(1.3)}13.93%{opacity:1;transform:translate(0px,0px) scale(1)}100.00%{opacity:1;transform:translate(0px,0px) scale(1)}}.good0{animation:good0 14.0s linear infinite}@keyframes st0{0.00%{opacity:0}11.43%{opacity:0}13.21%{opacity:1}100.00%{opacity:1}}.st0{animation:st0 14.0s linear infinite}@keyframes bt0{0.00%{opacity:1}11.43%{opacity:1}13.21%{opacity:0}100.00%{opacity:0}}.bt0{animation:bt0 14.0s linear infinite}@keyframes af0{0.00%{opacity:0;transform:translate(-12px,0px)}11.79%{opacity:0;transform:translate(-12px,0px)}14.29%{opacity:1;transform:translate(0px,0px)}100.00%{opacity:1;transform:translate(0px,0px)}}.af0{animation:af0 14.0s linear infinite}@keyframes hl1{0.00%{opacity:0}18.57%{opacity:0}20.00%{opacity:1}24.29%{opacity:1}25.36%{opacity:0}100.00%{opacity:0}}.hl1{animation:hl1 14.0s linear infinite}@keyframes ok1{0.00%{opacity:0}24.29%{opacity:0}25.36%{opacity:1}30.71%{opacity:.45}100.00%{opacity:.45}}.ok1{animation:ok1 14.0s linear infinite}@keyframes bad1{0.00%{opacity:1}24.29%{opacity:1}25.36%{opacity:0}100.00%{opacity:0}}.bad1{animation:bad1 14.0s linear infinite}@keyframes good1{0.00%{opacity:0;transform:translate(0px,0px) scale(0.4)}24.29%{opacity:0;transform:translate(0px,0px) scale(0.4)}25.36%{opacity:1;transform:translate(0px,0px) scale(1.3)}26.79%{opacity:1;transform:translate(0px,0px) scale(1)}100.00%{opacity:1;transform:translate(0px,0px) scale(1)}}.good1{animation:good1 14.0s linear infinite}@keyframes st1{0.00%{opacity:0}24.29%{opacity:0}26.07%{opacity:1}100.00%{opacity:1}}.st1{animation:st1 14.0s linear infinite}@keyframes bt1{0.00%{opacity:1}24.29%{opacity:1}26.07%{opacity:0}100.00%{opacity:0}}.bt1{animation:bt1 14.0s linear infinite}@keyframes af1{0.00%{opacity:0;transform:translate(-12px,0px)}24.64%{opacity:0;transform:translate(-12px,0px)}27.14%{opacity:1;transform:translate(0px,0px)}100.00%{opacity:1;transform:translate(0px,0px)}}.af1{animation:af1 14.0s linear infinite}@keyframes hl2{0.00%{opacity:0}31.43%{opacity:0}32.86%{opacity:1}37.14%{opacity:1}38.21%{opacity:0}100.00%{opacity:0}}.hl2{animation:hl2 14.0s linear infinite}@keyframes ok2{0.00%{opacity:0}37.14%{opacity:0}38.21%{opacity:1}43.57%{opacity:.45}100.00%{opacity:.45}}.ok2{animation:ok2 14.0s linear infinite}@keyframes bad2{0.00%{opacity:1}37.14%{opacity:1}38.21%{opacity:0}100.00%{opacity:0}}.bad2{animation:bad2 14.0s linear infinite}@keyframes good2{0.00%{opacity:0;transform:translate(0px,0px) scale(0.4)}37.14%{opacity:0;transform:translate(0px,0px) scale(0.4)}38.21%{opacity:1;transform:translate(0px,0px) scale(1.3)}39.64%{opacity:1;transform:translate(0px,0px) scale(1)}100.00%{opacity:1;transform:translate(0px,0px) scale(1)}}.good2{animation:good2 14.0s linear infinite}@keyframes st2{0.00%{opacity:0}37.14%{opacity:0}38.93%{opacity:1}100.00%{opacity:1}}.st2{animation:st2 14.0s linear infinite}@keyframes bt2{0.00%{opacity:1}37.14%{opacity:1}38.93%{opacity:0}100.00%{opacity:0}}.bt2{animation:bt2 14.0s linear infinite}@keyframes af2{0.00%{opacity:0;transform:translate(-12px,0px)}37.50%{opacity:0;transform:translate(-12px,0px)}40.00%{opacity:1;transform:translate(0px,0px)}100.00%{opacity:1;transform:translate(0px,0px)}}.af2{animation:af2 14.0s linear infinite}@keyframes hl3{0.00%{opacity:0}44.29%{opacity:0}45.71%{opacity:1}50.00%{opacity:1}51.07%{opacity:0}100.00%{opacity:0}}.hl3{animation:hl3 14.0s linear infinite}@keyframes ok3{0.00%{opacity:0}50.00%{opacity:0}51.07%{opacity:1}56.43%{opacity:.45}100.00%{opacity:.45}}.ok3{animation:ok3 14.0s linear infinite}@keyframes bad3{0.00%{opacity:1}50.00%{opacity:1}51.07%{opacity:0}100.00%{opacity:0}}.bad3{animation:bad3 14.0s linear infinite}@keyframes good3{0.00%{opacity:0;transform:translate(0px,0px) scale(0.4)}50.00%{opacity:0;transform:translate(0px,0px) scale(0.4)}51.07%{opacity:1;transform:translate(0px,0px) scale(1.3)}52.50%{opacity:1;transform:translate(0px,0px) scale(1)}100.00%{opacity:1;transform:translate(0px,0px) scale(1)}}.good3{animation:good3 14.0s linear infinite}@keyframes st3{0.00%{opacity:0}50.00%{opacity:0}51.79%{opacity:1}100.00%{opacity:1}}.st3{animation:st3 14.0s linear infinite}@keyframes bt3{0.00%{opacity:1}50.00%{opacity:1}51.79%{opacity:0}100.00%{opacity:0}}.bt3{animation:bt3 14.0s linear infinite}@keyframes af3{0.00%{opacity:0;transform:translate(-12px,0px)}50.36%{opacity:0;transform:translate(-12px,0px)}52.86%{opacity:1;transform:translate(0px,0px)}100.00%{opacity:1;transform:translate(0px,0px)}}.af3{animation:af3 14.0s linear infinite}@keyframes hl4{0.00%{opacity:0}57.14%{opacity:0}58.57%{opacity:1}62.86%{opacity:1}63.93%{opacity:0}100.00%{opacity:0}}.hl4{animation:hl4 14.0s linear infinite}@keyframes ok4{0.00%{opacity:0}62.86%{opacity:0}63.93%{opacity:1}69.29%{opacity:.45}100.00%{opacity:.45}}.ok4{animation:ok4 14.0s linear infinite}@keyframes bad4{0.00%{opacity:1}62.86%{opacity:1}63.93%{opacity:0}100.00%{opacity:0}}.bad4{animation:bad4 14.0s linear infinite}@keyframes good4{0.00%{opacity:0;transform:translate(0px,0px) scale(0.4)}62.86%{opacity:0;transform:translate(0px,0px) scale(0.4)}63.93%{opacity:1;transform:translate(0px,0px) scale(1.3)}65.36%{opacity:1;transform:translate(0px,0px) scale(1)}100.00%{opacity:1;transform:translate(0px,0px) scale(1)}}.good4{animation:good4 14.0s linear infinite}@keyframes st4{0.00%{opacity:0}62.86%{opacity:0}64.64%{opacity:1}100.00%{opacity:1}}.st4{animation:st4 14.0s linear infinite}@keyframes bt4{0.00%{opacity:1}62.86%{opacity:1}64.64%{opacity:0}100.00%{opacity:0}}.bt4{animation:bt4 14.0s linear infinite}@keyframes af4{0.00%{opacity:0;transform:translate(-12px,0px)}63.21%{opacity:0;transform:translate(-12px,0px)}65.71%{opacity:1;transform:translate(0px,0px)}100.00%{opacity:1;transform:translate(0px,0px)}}.af4{animation:af4 14.0s linear infinite}@keyframes rk0{0.00%{opacity:1;transform:translate(0px,0px)}12.14%{opacity:1;transform:translate(0px,0px)}13.57%{opacity:0;transform:translate(0px,-14px)}100.00%{opacity:0;transform:translate(0px,-14px)}}.rk0{animation:rk0 14.0s linear infinite}@keyframes rk1{0.00%{opacity:0;transform:translate(0px,14px)}12.50%{opacity:0;transform:translate(0px,14px)}13.93%{opacity:1;transform:translate(0px,0px)}25.00%{opacity:1;transform:translate(0px,0px)}26.43%{opacity:0;transform:translate(0px,-14px)}100.00%{opacity:0;transform:translate(0px,-14px)}}.rk1{animation:rk1 14.0s linear infinite}@keyframes rk2{0.00%{opacity:0;transform:translate(0px,14px)}25.36%{opacity:0;transform:translate(0px,14px)}26.79%{opacity:1;transform:translate(0px,0px)}37.86%{opacity:1;transform:translate(0px,0px)}39.29%{opacity:0;transform:translate(0px,-14px)}100.00%{opacity:0;transform:translate(0px,-14px)}}.rk2{animation:rk2 14.0s linear infinite}@keyframes rk3{0.00%{opacity:0;transform:translate(0px,14px)}38.21%{opacity:0;transform:translate(0px,14px)}39.64%{opacity:1;transform:translate(0px,0px)}50.71%{opacity:1;transform:translate(0px,0px)}52.14%{opacity:0;transform:translate(0px,-14px)}100.00%{opacity:0;transform:translate(0px,-14px)}}.rk3{animation:rk3 14.0s linear infinite}@keyframes rk4{0.00%{opacity:0;transform:translate(0px,14px)}51.07%{opacity:0;transform:translate(0px,14px)}52.50%{opacity:1;transform:translate(0px,0px)}63.57%{opacity:1;transform:translate(0px,0px)}65.00%{opacity:0;transform:translate(0px,-14px)}100.00%{opacity:0;transform:translate(0px,-14px)}}.rk4{animation:rk4 14.0s linear infinite}@keyframes rk5{0.00%{opacity:0;transform:translate(0px,14px)}63.93%{opacity:0;transform:translate(0px,14px)}65.71%{opacity:1;transform:translate(0px,0px)}100.00%{opacity:1;transform:translate(0px,0px)}}.rk5{animation:rk5 14.0s linear infinite}@keyframes bar{0.00%{transform:translate(0px,0px) scaleX(0.04)}11.43%{transform:translate(0px,0px) scaleX(0.04)}13.57%{transform:translate(0px,0px) scaleX(0.232)}24.29%{transform:translate(0px,0px) scaleX(0.232)}26.43%{transform:translate(0px,0px) scaleX(0.424)}37.14%{transform:translate(0px,0px) scaleX(0.424)}39.29%{transform:translate(0px,0px) scaleX(0.6160000000000001)}50.00%{transform:translate(0px,0px) scaleX(0.6160000000000001)}52.14%{transform:translate(0px,0px) scaleX(0.808)}62.86%{transform:translate(0px,0px) scaleX(0.808)}65.00%{transform:translate(0px,0px) scaleX(1.0)}100.00%{transform:translate(0px,0px) scaleX(1)}}.bar{animation:bar 14.0s linear infinite}@keyframes badge{0.00%{opacity:0;transform:translate(0px,0px) scale(0.3)}65.36%{opacity:0;transform:translate(0px,0px) scale(0.3)}67.14%{opacity:1;transform:translate(0px,0px) scale(1.2)}68.57%{opacity:1;transform:translate(0px,0px) scale(1)}100.00%{opacity:1;transform:translate(0px,0px) scale(1)}}.badge{animation:badge 14.0s linear infinite}@keyframes busy{0.00%{opacity:1}65.00%{opacity:1}66.43%{opacity:0}100.00%{opacity:0}}.busy{animation:busy 14.0s linear infinite}@keyframes done{0.00%{opacity:0}65.00%{opacity:0}67.14%{opacity:1}100.00%{opacity:1}}.done{animation:done 14.0s linear infinite}@keyframes cl{0.00%{opacity:0}69.29%{opacity:0}71.43%{opacity:1}100.00%{opacity:1}}.cl{animation:cl 14.0s linear infinite}@keyframes ch0{0.00%{opacity:0;transform:translate(0px,8px)}71.43%{opacity:0;transform:translate(0px,8px)}73.57%{opacity:1;transform:translate(0px,0px)}100.00%{opacity:1;transform:translate(0px,0px)}}.ch0{animation:ch0 14.0s linear infinite}@keyframes ch1{0.00%{opacity:0;transform:translate(0px,8px)}73.21%{opacity:0;transform:translate(0px,8px)}75.36%{opacity:1;transform:translate(0px,0px)}100.00%{opacity:1;transform:translate(0px,0px)}}.ch1{animation:ch1 14.0s linear infinite}@keyframes ch2{0.00%{opacity:0;transform:translate(0px,8px)}75.00%{opacity:0;transform:translate(0px,8px)}77.14%{opacity:1;transform:translate(0px,0px)}100.00%{opacity:1;transform:translate(0px,0px)}}.ch2{animation:ch2 14.0s linear infinite}@keyframes ch3{0.00%{opacity:0;transform:translate(0px,8px)}76.79%{opacity:0;transform:translate(0px,8px)}78.93%{opacity:1;transform:translate(0px,0px)}100.00%{opacity:1;transform:translate(0px,0px)}}.ch3{animation:ch3 14.0s linear infinite}@keyframes mas{0.00%{opacity:0;transform:translate(0px,0px)}3.57%{opacity:1;transform:translate(0px,0px)}6.43%{opacity:1;transform:translate(0px,0.0px)}13.21%{opacity:1;transform:translate(0px,0.0px)}19.29%{opacity:1;transform:translate(0px,62.0px)}26.07%{opacity:1;transform:translate(0px,62.0px)}32.14%{opacity:1;transform:translate(0px,124.0px)}38.93%{opacity:1;transform:translate(0px,124.0px)}45.00%{opacity:1;transform:translate(0px,186.0px)}51.79%{opacity:1;transform:translate(0px,186.0px)}57.86%{opacity:1;transform:translate(0px,248.0px)}64.64%{opacity:1;transform:translate(0px,248.0px)}66.79%{opacity:1;transform:translate(0px,234.0px)}68.57%{opacity:1;transform:translate(0px,248.0px)}70.00%{opacity:1;transform:translate(0px,241.0px)}71.43%{opacity:1;transform:translate(0px,248.0px)}100.00%{opacity:1;transform:translate(0px,248.0px)}}.mas{animation:mas 14.0s linear infinite}</style>
+<radialGradient id="glow" cx="0" cy="1" r="0.9"><stop offset="0" stop-color="#dc143c" stop-opacity=".16"/><stop offset="1" stop-color="#dc143c" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity=".05"/></pattern>
+</defs>
+<rect width="1200" height="420" rx="24" fill="#171a24"/>
+<rect width="1200" height="420" rx="24" fill="url(#dots)"/>
+<rect width="1200" height="420" rx="24" fill="url(#glow)"/>
+<text x="40" y="68" font-size="42" font-weight="800" fill="#fff" letter-spacing="-1">SEO-<tspan fill="#dc143c">PL</tspan></text>
+<text x="40" y="97" font-size="15.5" fill="#c9cdd8">SEO dla polskich stron. Audyt w Claude Code.</text>
+<text x="40" y="121" font-size="12" class="mono" fill="#7ee2a8">30 skills · 20 agents · MIT</text>
+<rect x="40" y="148" width="360" height="206" rx="14" fill="#0f1117" stroke="#2c3142"/>
+<circle cx="60" cy="170" r="4.5" fill="#ff5f57" fill-opacity=".85"/>
+<circle cx="74" cy="170" r="4.5" fill="#febc2e" fill-opacity=".85"/>
+<circle cx="88" cy="170" r="4.5" fill="#28c840" fill-opacity=".85"/>
+<rect x="110" y="160" width="274" height="21" rx="10.5" fill="#1d2230"/>
+<text x="124" y="175" font-size="12" fill="#aab0bf">google.pl  ·  kwiaciarnia kraków</text>
+<text x="62" y="213" font-size="13" fill="#aab0bf">Pozycja w Google</text>
+<text x="62" y="232" font-size="12" class="mono" fill="#6b7180">twojafirma.pl</text>
+<g class="fade">
+<g class="rk0 tb" style="opacity:0"><text x="60" y="303" font-size="66" font-weight="800" fill="#ffffff" letter-spacing="-2">#47</text></g>
+<g class="rk1 tb" style="opacity:0"><text x="60" y="303" font-size="66" font-weight="800" fill="#ffffff" letter-spacing="-2">#31</text></g>
+<g class="rk2 tb" style="opacity:0"><text x="60" y="303" font-size="66" font-weight="800" fill="#ffffff" letter-spacing="-2">#18</text></g>
+<g class="rk3 tb" style="opacity:0"><text x="60" y="303" font-size="66" font-weight="800" fill="#ffffff" letter-spacing="-2">#9</text></g>
+<g class="rk4 tb" style="opacity:0"><text x="60" y="303" font-size="66" font-weight="800" fill="#ffffff" letter-spacing="-2">#4</text></g>
+<g class="rk5 tb"><text x="60" y="303" font-size="66" font-weight="800" fill="#dc143c" letter-spacing="-2">#1</text></g>
+<g class="badge tb"><rect x="268" y="252" width="100" height="34" rx="17" fill="#dc143c"/><text x="318" y="275" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">TOP 1 ★</text></g>
+</g>
+<rect x="62" y="321" width="316" height="8" rx="4" fill="#2c3142"/>
+<g class="fade"><rect class="bar tl" x="62" y="321" width="316" height="8" rx="4" fill="#7ee2a8"/></g>
+<text x="62" y="345" font-size="11.5" class="mono" fill="#6b7180">każda poprawka = wyżej w wynikach</text>
+<g class="fade">
+<g class="cl"><text x="40" y="386" font-size="12.5" fill="#aab0bf">Cytuje AI:</text></g>
+<g class="ch0 tb"><rect x="104" y="370" width="78" height="24" rx="12" fill="#16261d" stroke="#7ee2a8" stroke-opacity=".6"/><text x="143" y="386" font-size="11.5" fill="#7ee2a8" text-anchor="middle">Google AI</text></g>
+<g class="ch1 tb"><rect x="188" y="370" width="64" height="24" rx="12" fill="#16261d" stroke="#7ee2a8" stroke-opacity=".6"/><text x="220" y="386" font-size="11.5" fill="#7ee2a8" text-anchor="middle">ChatGPT</text></g>
+<g class="ch2 tb"><rect x="258" y="370" width="85" height="24" rx="12" fill="#16261d" stroke="#7ee2a8" stroke-opacity=".6"/><text x="301" y="386" font-size="11.5" fill="#7ee2a8" text-anchor="middle">Perplexity</text></g>
+<g class="ch3 tb"><rect x="349" y="370" width="57" height="24" rx="12" fill="#16261d" stroke="#7ee2a8" stroke-opacity=".6"/><text x="378" y="386" font-size="11.5" fill="#7ee2a8" text-anchor="middle">Claude</text></g>
+</g>
+<text x="440" y="60" font-size="15" font-weight="700" fill="#fff">/seo-pl audit <tspan fill="#aab0bf" font-weight="400">https://twojafirma.pl</tspan></text>
+<g class="fade">
+<g class="busy" style="opacity:0"><circle class="pulse" cx="1062" cy="55" r="4.5" fill="#dc143c"/><text x="1160" y="60" font-size="13" fill="#aab0bf" text-anchor="end">audyt w toku…</text></g>
+<g class="done"><text x="1160" y="60" font-size="13" font-weight="700" fill="#7ee2a8" text-anchor="end">5/5 naprawione ✓</text></g>
+</g>
+<rect x="440" y="80" width="720" height="56" rx="12" fill="#0f1117" stroke="#2c3142"/>
+<text x="494" y="112.0" font-size="11" class="mono" fill="#8a90a0" letter-spacing="1">GRAMATYKA</text>
+<g class="fade">
+<rect class="hl0" style="opacity:0" x="440" y="80" width="720" height="56" rx="12" fill="#dc143c" fill-opacity=".07" stroke="#dc143c" stroke-width="1.5"/>
+<rect class="ok0" style="opacity:.45" x="440" y="80" width="720" height="56" rx="12" fill="none" stroke="#7ee2a8" stroke-width="1.5"/>
+<g class="bad0" style="opacity:0"><circle cx="468" cy="108.0" r="11" fill="#dc143c"/><text x="468" y="113.0" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">!</text></g>
+<g class="good0 tb"><circle cx="468" cy="108.0" r="11" fill="#7ee2a8"/><path d="M462.5 108.0 l3.8 3.8 l7 -7.2" fill="none" stroke="#0f1117" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text class="bt0" style="opacity:0" x="608" y="113.5" font-size="16" fill="#ff8a96">Kwiaciarnia w Kraków</text>
+<text class="st0" x="608" y="113.5" font-size="16" fill="#6b7180" text-decoration="line-through">Kwiaciarnia w Kraków</text>
+<g class="af0 tb"><text x="800" y="113.5" font-size="16" fill="#7ee2a8">→</text><text x="826" y="113.5" font-size="16" font-weight="600" fill="#e9fff2">Kwiaciarnia w Krakowie</text></g>
+</g>
+<rect x="440" y="142" width="720" height="56" rx="12" fill="#0f1117" stroke="#2c3142"/>
+<text x="494" y="174.0" font-size="11" class="mono" fill="#8a90a0" letter-spacing="1">DANE FIRMY</text>
+<g class="fade">
+<rect class="hl1" style="opacity:0" x="440" y="142" width="720" height="56" rx="12" fill="#dc143c" fill-opacity=".07" stroke="#dc143c" stroke-width="1.5"/>
+<rect class="ok1" style="opacity:.45" x="440" y="142" width="720" height="56" rx="12" fill="none" stroke="#7ee2a8" stroke-width="1.5"/>
+<g class="bad1" style="opacity:0"><circle cx="468" cy="170.0" r="11" fill="#dc143c"/><text x="468" y="175.0" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">!</text></g>
+<g class="good1 tb"><circle cx="468" cy="170.0" r="11" fill="#7ee2a8"/><path d="M462.5 170.0 l3.8 3.8 l7 -7.2" fill="none" stroke="#0f1117" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text class="bt1" style="opacity:0" x="608" y="175.5" font-size="16" fill="#ff8a96">NIP: brak</text>
+<text class="st1" x="608" y="175.5" font-size="16" fill="#6b7180" text-decoration="line-through">NIP: brak</text>
+<g class="af1 tb"><text x="800" y="175.5" font-size="16" fill="#7ee2a8">→</text><text x="826" y="175.5" font-size="16" font-weight="600" fill="#e9fff2">NIP 525-000-00-00 · KRS ✓</text></g>
+</g>
+<rect x="440" y="204" width="720" height="56" rx="12" fill="#0f1117" stroke="#2c3142"/>
+<text x="494" y="236.0" font-size="11" class="mono" fill="#8a90a0" letter-spacing="1">OMNIBUS</text>
+<g class="fade">
+<rect class="hl2" style="opacity:0" x="440" y="204" width="720" height="56" rx="12" fill="#dc143c" fill-opacity=".07" stroke="#dc143c" stroke-width="1.5"/>
+<rect class="ok2" style="opacity:.45" x="440" y="204" width="720" height="56" rx="12" fill="none" stroke="#7ee2a8" stroke-width="1.5"/>
+<g class="bad2" style="opacity:0"><circle cx="468" cy="232.0" r="11" fill="#dc143c"/><text x="468" y="237.0" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">!</text></g>
+<g class="good2 tb"><circle cx="468" cy="232.0" r="11" fill="#7ee2a8"/><path d="M462.5 232.0 l3.8 3.8 l7 -7.2" fill="none" stroke="#0f1117" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text class="bt2" style="opacity:0" x="608" y="237.5" font-size="16" fill="#ff8a96">Promocja −30%</text>
+<text class="st2" x="608" y="237.5" font-size="16" fill="#6b7180" text-decoration="line-through">Promocja −30%</text>
+<g class="af2 tb"><text x="800" y="237.5" font-size="16" fill="#7ee2a8">→</text><text x="826" y="237.5" font-size="16" font-weight="600" fill="#e9fff2">−30% · najniższa cena z 30 dni</text></g>
+</g>
+<rect x="440" y="266" width="720" height="56" rx="12" fill="#0f1117" stroke="#2c3142"/>
+<text x="494" y="298.0" font-size="11" class="mono" fill="#8a90a0" letter-spacing="1">COOKIES</text>
+<g class="fade">
+<rect class="hl3" style="opacity:0" x="440" y="266" width="720" height="56" rx="12" fill="#dc143c" fill-opacity=".07" stroke="#dc143c" stroke-width="1.5"/>
+<rect class="ok3" style="opacity:.45" x="440" y="266" width="720" height="56" rx="12" fill="none" stroke="#7ee2a8" stroke-width="1.5"/>
+<g class="bad3" style="opacity:0"><circle cx="468" cy="294.0" r="11" fill="#dc143c"/><text x="468" y="299.0" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">!</text></g>
+<g class="good3 tb"><circle cx="468" cy="294.0" r="11" fill="#7ee2a8"/><path d="M462.5 294.0 l3.8 3.8 l7 -7.2" fill="none" stroke="#0f1117" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text class="bt3" style="opacity:0" x="608" y="299.5" font-size="16" fill="#ff8a96">Tylko „Akceptuj”</text>
+<text class="st3" x="608" y="299.5" font-size="16" fill="#6b7180" text-decoration="line-through">Tylko „Akceptuj”</text>
+<g class="af3 tb"><text x="800" y="299.5" font-size="16" fill="#7ee2a8">→</text><text x="826" y="299.5" font-size="16" font-weight="600" fill="#e9fff2">Akceptuj | Odrzuć wszystkie</text></g>
+</g>
+<rect x="440" y="328" width="720" height="56" rx="12" fill="#0f1117" stroke="#2c3142"/>
+<text x="494" y="360.0" font-size="11" class="mono" fill="#8a90a0" letter-spacing="1">SZYBKOŚĆ</text>
+<g class="fade">
+<rect class="hl4" style="opacity:0" x="440" y="328" width="720" height="56" rx="12" fill="#dc143c" fill-opacity=".07" stroke="#dc143c" stroke-width="1.5"/>
+<rect class="ok4" style="opacity:.45" x="440" y="328" width="720" height="56" rx="12" fill="none" stroke="#7ee2a8" stroke-width="1.5"/>
+<g class="bad4" style="opacity:0"><circle cx="468" cy="356.0" r="11" fill="#dc143c"/><text x="468" y="361.0" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">!</text></g>
+<g class="good4 tb"><circle cx="468" cy="356.0" r="11" fill="#7ee2a8"/><path d="M462.5 356.0 l3.8 3.8 l7 -7.2" fill="none" stroke="#0f1117" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text class="bt4" style="opacity:0" x="608" y="361.5" font-size="16" fill="#ff8a96">LCP 4,8 s</text>
+<text class="st4" x="608" y="361.5" font-size="16" fill="#6b7180" text-decoration="line-through">LCP 4,8 s</text>
+<g class="af4 tb"><text x="800" y="361.5" font-size="16" fill="#7ee2a8">→</text><text x="826" y="361.5" font-size="16" font-weight="600" fill="#e9fff2">LCP 1,9 s</text></g>
+</g>
+<g class="fade"><g class="mas">
+<g transform="translate(1128 108.0)"><g class="bob">
+<line x1="9" y1="9" x2="19" y2="19" stroke="#e6e8ee" stroke-width="6" stroke-linecap="round"/>
+<circle cx="0" cy="0" r="14" fill="#fff" fill-opacity=".12" stroke="#dc143c" stroke-width="4.5"/>
+<circle cx="-4.5" cy="-1" r="2.4" fill="#fff"/><circle cx="4.5" cy="-1" r="2.4" fill="#fff"/>
+<path d="M-4 5 q4 3.5 8 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+</g></g></g></g>
 </svg>

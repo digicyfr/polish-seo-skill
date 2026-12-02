@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="1200" alt="SEO-PL: full SEO audits with 20 agents, plus what others miss on Polish sites: grammar, company data, Omnibus, BLIK, local directories." />
+  <img src="assets/hero.svg" width="1200" alt="Animated: an SEO-PL audit of twojafirma.pl fixes five Polish problems one by one (city name grammar, missing NIP, Omnibus price, cookie reject button, page speed) while the site climbs in Google from #47 to #1 and AI assistants start citing it." />
 </p>
 
 <h3 align="center">SEO for Polish websites, and every other site, inside Claude Code.</h3>
