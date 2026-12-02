@@ -2,7 +2,7 @@
 name: seo-pl-ahrefs
 description: Ahrefs API analyst (extension). Reads referring domains, backlinks, organic keywords, and content explorer data via the tested @ahrefs/mcp@0.0.11 server. Pairs with seo-pl-backlinks for multi-source confidence weighting.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 compatibility: "Tested with @ahrefs/mcp@0.0.11 (installed by extensions/ahrefs/install.sh)."
 ---
 

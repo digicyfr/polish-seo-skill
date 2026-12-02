@@ -29,7 +29,7 @@ seo-pl/
   CONTRIBUTORS.md                    # Authors and contributors
   AGENTS.md                          # Multi-platform agent instructions (Cursor, Antigravity)
   .claude-plugin/
-    plugin.json                    # Plugin manifest (v1.0.0)
+    plugin.json                    # Plugin manifest (v1.0.1)
     marketplace.json               # Marketplace catalog for distribution
   skills/                            # 30 sub-skills (auto-discovered)
     seo-pl/                        # Main orchestrator skill

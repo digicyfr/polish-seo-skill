@@ -5,7 +5,7 @@ user-invocable: true
 argument-hint: "[command] [url]"
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 compatibility: "Requires BING_WEBMASTER_API_KEY and (optionally) INDEXNOW_KEY in ~/.config/seo-pl/bing-webmaster.json (or $SEO_PL_PROFILE_DIR/bing-webmaster.json; env vars override). The skill ships with the seo-pl plugin; run extensions/bing-webmaster/install.sh once to store the keys."
 ---
 

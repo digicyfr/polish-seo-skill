@@ -7,7 +7,7 @@ license: MIT
 compatibility: "Free: Common Crawl + verify always available. Optional: Moz API, Bing Webmaster, Keywords Everywhere (free signup). Premium: DataForSEO extension."
 metadata:
   author: DigiCyfr
-  version: "1.0.0"
+  version: "1.0.1"
   category: seo
 ---
 

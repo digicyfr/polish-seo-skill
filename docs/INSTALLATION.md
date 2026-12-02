@@ -38,7 +38,7 @@ The clone lets you read `install.sh` first. The script does not install from tha
 Review-then-run alternative:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/digicyfr/polish-seo-skill/v1.0.0/install.sh > install.sh
+curl -fsSL https://raw.githubusercontent.com/digicyfr/polish-seo-skill/v1.0.1/install.sh > install.sh
 cat install.sh        # review
 bash install.sh       # run when satisfied
 rm install.sh
@@ -140,7 +140,7 @@ Credentials and DataForSEO spend records in `~/.config/seo-pl/` (or your `SEO_PL
 To upgrade to the latest released version, clone the release tag, inspect the scripts, then run the uninstaller and installer locally:
 
 ```bash
-git clone --depth 1 --branch v1.0.0 https://github.com/digicyfr/polish-seo-skill.git
+git clone --depth 1 --branch v1.0.1 https://github.com/digicyfr/polish-seo-skill.git
 # Inspect polish-seo-skill/uninstall.sh and polish-seo-skill/install.sh before running
 bash polish-seo-skill/uninstall.sh
 bash polish-seo-skill/install.sh

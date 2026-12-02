@@ -23,7 +23,7 @@ $McpConfigJson = Join-Path $HOME ".claude.json"
 
 if (-not (Test-Path (Join-Path $SkillDir "seo-pl"))) {
     Write-Host "Install seo-pl first:"
-    Write-Host "  git clone --depth 1 --branch v1.0.0 https://github.com/digicyfr/polish-seo-skill.git"
+    Write-Host "  git clone --depth 1 --branch v1.0.1 https://github.com/digicyfr/polish-seo-skill.git"
     Write-Host "  powershell -ExecutionPolicy Bypass -File polish-seo-skill\install.ps1"
     throw "seo-pl base plugin not installed."
 }
