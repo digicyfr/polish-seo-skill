@@ -1,7 +1,7 @@
 {
   "name": "seo-pl",
-  "version": "0.2.0",
-  "description": "Polish-market SEO for Claude: Polish keyword inflection and city cases, KRS/NIP/REGON checks with official register lookup, Omnibus prices, RODO cookie consent, BLIK and Polish e-commerce, local directories, and client-ready reports in Polish.",
+  "version": "1.0.0",
+  "description": "SEO for Polish websites and every other site. 30 sub-skills (24 core + 1 orchestrator + 5 extension mirrors) and 20 sub-agents: technical SEO, Core Web Vitals, schema, content, AI search, local, e-commerce, backlinks and Search Console, plus a Polish layer: keyword inflection and city cases, KRS/NIP/REGON with the official register, regulamin, Omnibus, cookie consent, Polish directories, Allegro, Ceneo, BLIK and reports in Polish.",
   "author": {
     "name": "Azad Karipody Hamza, DigiCyfr, Cyfr sp. z o.o.",
     "url": "https://github.com/digicyfr"
@@ -15,10 +15,20 @@
     "poland",
     "pozycjonowanie",
     "audyt-seo",
+    "technical-seo",
     "local-seo",
     "ecommerce",
+    "schema-markup",
+    "core-web-vitals",
+    "e-e-a-t",
+    "ai-search",
+    "geo",
     "omnibus",
     "krs",
-    "blik"
+    "blik",
+    "allegro",
+    "ceneo",
+    "google-search-console",
+    "backlinks"
   ]
 }

@@ -19,7 +19,7 @@ keyword list or misses that the page already covers the topic.
 
 ## What to check
 
-1. **Group before you count.** Run `scripts/pl_keyword_forms.py` on any keyword
+1. **Group before you count.** Run `"${CLAUDE_PLUGIN_ROOT}/scripts/seo-pl" run pl_keyword_forms.py` on any keyword
    list. Report topics (groups), not raw strings. One page per topic group,
    not one page per inflected form; separate pages for "buty damskie" and
    "butów damskich" compete with each other (cannibalisation).

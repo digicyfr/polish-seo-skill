@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="t d">
   <title id="t">How a seo-pl audit works</title>
-  <desc id="d">Four steps: collect facts with scripts, check the official KRS register, apply Polish-market checks from verified references, and write a prioritised report in Polish.</desc>
+  <desc id="d">Four stages: crawl the site once, collect Polish facts and check the official KRS register, run up to 18 specialist agents in parallel, and merge their findings into one scored report in Polish with an action plan and ready-to-paste fixes.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 Z" fill="#dc143c"/>
@@ -10,60 +10,92 @@
       .mono { font-family: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
       .card { fill: #0f1117; stroke: #2c3142; }
       .num { fill: #dc143c; }
-      .h { fill: #ffffff; font-size: 21px; font-weight: 700; }
-      .p { fill: #aab0bf; font-size: 15px; }
-      .c { fill: #7ee2a8; font-size: 13px; }
+      .h { fill: #ffffff; font-size: 20px; font-weight: 700; }
+      .p { fill: #aab0bf; font-size: 14.5px; }
+      .c { fill: #7ee2a8; font-size: 12.5px; }
+      .chip { fill: #1d2230; stroke: #3a4157; }
+      .chippl { fill: #2a1418; stroke: #dc143c; }
+      .ct { fill: #e6e8ee; font-size: 13px; }
     </style>
   </defs>
-  <rect width="1200" height="300" rx="24" fill="#171a24"/>
+  <rect width="1200" height="430" rx="24" fill="#171a24"/>
 
   <g class="sans">
-    <!-- 1 -->
-    <g transform="translate(36 48)">
-      <rect class="card" width="252" height="204" rx="14"/>
-      <circle class="num" cx="34" cy="36" r="16"/><text x="34" y="42" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">1</text>
-      <text x="62" y="43" class="h">Collect facts</text>
-      <text x="20" y="84" class="p">A script reads the page:</text>
-      <text x="20" y="106" class="p">NIP/REGON checksums, legal</text>
-      <text x="20" y="128" class="p">links, prices, consent, BLIK,</text>
-      <text x="20" y="150" class="p">platform, structured data.</text>
-      <text x="20" y="184" class="mono c">pl_page_facts.py</text>
+    <!-- 1 crawl -->
+    <g transform="translate(30 40)">
+      <rect class="card" width="230" height="350" rx="14"/>
+      <circle class="num" cx="32" cy="34" r="15"/><text x="32" y="40" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">1</text>
+      <text x="58" y="41" class="h">Crawl once</text>
+      <text x="18" y="84" class="p">Up to 500 pages,</text>
+      <text x="18" y="106" class="p">robots.txt and sitemaps</text>
+      <text x="18" y="128" class="p">respected. Every agent</text>
+      <text x="18" y="150" class="p">reads the same saved</text>
+      <text x="18" y="172" class="p">data instead of fetching</text>
+      <text x="18" y="194" class="p">the site again.</text>
+      <text x="18" y="236" class="p">Parked domains and</text>
+      <text x="18" y="258" class="p">off-site redirects stop</text>
+      <text x="18" y="280" class="p">the audit first.</text>
+      <text x="18" y="326" class="mono c">crawl_site.py</text>
     </g>
-    <line x1="296" y1="150" x2="320" y2="150" stroke="#dc143c" stroke-width="3" marker-end="url(#arrow)"/>
-    <!-- 2 -->
-    <g transform="translate(330 48)">
-      <rect class="card" width="252" height="204" rx="14"/>
-      <circle class="num" cx="34" cy="36" r="16"/><text x="34" y="42" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">2</text>
-      <text x="62" y="43" class="h">Verify</text>
-      <text x="20" y="84" class="p">Company data checked</text>
-      <text x="20" y="106" class="p">against the official KRS</text>
-      <text x="20" y="128" class="p">register. Parked domains and</text>
-      <text x="20" y="150" class="p">redirects are flagged first.</text>
-      <text x="20" y="184" class="mono c">--verify-krs</text>
+    <line x1="266" y1="215" x2="290" y2="215" stroke="#dc143c" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <!-- 2 polish facts -->
+    <g transform="translate(298 40)">
+      <rect class="card" width="230" height="350" rx="14"/>
+      <circle class="num" cx="32" cy="34" r="15"/><text x="32" y="40" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">2</text>
+      <text x="58" y="41" class="h">Polish facts</text>
+      <text x="18" y="84" class="p">City-name cases in every</text>
+      <text x="18" y="106" class="p">title and H1, NIP and</text>
+      <text x="18" y="128" class="p">REGON checksums, the</text>
+      <text x="18" y="150" class="p">official KRS register,</text>
+      <text x="18" y="172" class="p">legal pages, Omnibus</text>
+      <text x="18" y="194" class="p">prices, cookie consent,</text>
+      <text x="18" y="216" class="p">BLIK, InPost, slugs.</text>
+      <text x="18" y="258" class="p">Measured by code, so the</text>
+      <text x="18" y="280" class="p">same site gives the same</text>
+      <text x="18" y="302" class="p">facts every run.</text>
+      <text x="18" y="326" class="mono c">pl_site_checks.py</text>
     </g>
-    <line x1="590" y1="150" x2="614" y2="150" stroke="#dc143c" stroke-width="3" marker-end="url(#arrow)"/>
-    <!-- 3 -->
-    <g transform="translate(624 48)">
-      <rect class="card" width="252" height="204" rx="14"/>
-      <circle class="num" cx="34" cy="36" r="16"/><text x="34" y="42" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">3</text>
-      <text x="62" y="43" class="h">Polish checks</text>
-      <text x="20" y="84" class="p">Grammar and city cases,</text>
-      <text x="20" y="106" class="p">KSH, Omnibus, cookies, ODR,</text>
-      <text x="20" y="128" class="p">Allegro, Ceneo, directories.</text>
-      <text x="20" y="150" class="p">Laws checked against statutes.</text>
-      <text x="20" y="184" class="mono c">references/*.md</text>
+    <line x1="534" y1="215" x2="558" y2="215" stroke="#dc143c" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <!-- 3 agents -->
+    <g transform="translate(566 40)">
+      <rect class="card" width="330" height="350" rx="14"/>
+      <circle class="num" cx="32" cy="34" r="15"/><text x="32" y="40" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">3</text>
+      <text x="58" y="41" class="h">Specialists in parallel</text>
+      <g transform="translate(18 64)">
+        <rect class="chip" x="0" y="0" width="140" height="30" rx="15"/><text x="70" y="20" text-anchor="middle" class="ct">technical</text>
+        <rect class="chip" x="152" y="0" width="140" height="30" rx="15"/><text x="222" y="20" text-anchor="middle" class="ct">content</text>
+        <rect class="chip" x="0" y="40" width="140" height="30" rx="15"/><text x="70" y="60" text-anchor="middle" class="ct">schema</text>
+        <rect class="chip" x="152" y="40" width="140" height="30" rx="15"/><text x="222" y="60" text-anchor="middle" class="ct">performance</text>
+        <rect class="chip" x="0" y="80" width="140" height="30" rx="15"/><text x="70" y="100" text-anchor="middle" class="ct">AI search</text>
+        <rect class="chip" x="152" y="80" width="140" height="30" rx="15"/><text x="222" y="100" text-anchor="middle" class="ct">keywords</text>
+        <rect class="chip" x="0" y="120" width="140" height="30" rx="15"/><text x="70" y="140" text-anchor="middle" class="ct">sitemap</text>
+        <rect class="chip" x="152" y="120" width="140" height="30" rx="15"/><text x="222" y="140" text-anchor="middle" class="ct">backlinks</text>
+        <rect class="chippl" x="0" y="160" width="140" height="30" rx="15"/><text x="70" y="180" text-anchor="middle" class="ct">legal (PL)</text>
+        <rect class="chippl" x="152" y="160" width="140" height="30" rx="15"/><text x="222" y="180" text-anchor="middle" class="ct">local (PL)</text>
+        <rect class="chippl" x="0" y="200" width="140" height="30" rx="15"/><text x="70" y="220" text-anchor="middle" class="ct">e-commerce (PL)</text>
+        <rect class="chip" x="152" y="200" width="140" height="30" rx="15"/><text x="222" y="220" text-anchor="middle" class="ct">+ 7 more</text>
+      </g>
+      <text x="18" y="326" class="p">Up to 18 agents at once.</text>
     </g>
-    <line x1="884" y1="150" x2="908" y2="150" stroke="#dc143c" stroke-width="3" marker-end="url(#arrow)"/>
-    <!-- 4 -->
-    <g transform="translate(918 48)">
-      <rect class="card" width="246" height="204" rx="14" stroke="#dc143c"/>
-      <circle class="num" cx="34" cy="36" r="16"/><text x="34" y="42" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">4</text>
-      <text x="62" y="43" class="h">Report</text>
-      <text x="20" y="84" class="p">In Polish: priorities,</text>
-      <text x="20" y="106" class="p">quick wins, how to measure,</text>
-      <text x="20" y="128" class="p">ready-to-paste fixes, and</text>
-      <text x="20" y="150" class="p">a „Do potwierdzenia” list.</text>
-      <text x="20" y="184" class="mono c">RAPORT.md + dane/</text>
+    <line x1="902" y1="215" x2="926" y2="215" stroke="#dc143c" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <!-- 4 report -->
+    <g transform="translate(934 40)">
+      <rect class="card" width="236" height="350" rx="14"/>
+      <circle class="num" cx="32" cy="34" r="15"/><text x="32" y="40" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">4</text>
+      <text x="58" y="41" class="h">One report</text>
+      <text x="18" y="84" class="p">In Polish for Polish</text>
+      <text x="18" y="106" class="p">sites: a health score,</text>
+      <text x="18" y="128" class="p">priorities, Szybkie</text>
+      <text x="18" y="150" class="p">wygrane, how to check</text>
+      <text x="18" y="172" class="p">each fix worked, ready-</text>
+      <text x="18" y="194" class="p">to-paste fixes and a</text>
+      <text x="18" y="216" class="p">„Do potwierdzenia” list.</text>
+      <text x="18" y="258" class="p">Markdown, PDF, HTML</text>
+      <text x="18" y="280" class="p">and Excel.</text>
+      <text x="18" y="326" class="mono c">FULL-AUDIT-REPORT.md</text>
     </g>
   </g>
 </svg>

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: SEO-PL
+message: >-
+  If you use this software, please cite it using the metadata from this file.
+type: software
+authors:
+  - given-names: Azad
+    family-names: Karipody Hamza
+  - name: DigiCyfr
+  - name: Cyfr sp. z o.o.
+repository-code: 'https://github.com/digicyfr/polish-seo-skill'
+url: 'https://github.com/digicyfr/polish-seo-skill'
+license: MIT
+version: 1.0.0
+date-released: '2026-12-02'
+keywords:
+  - seo
+  - claude-code
+  - ai-tools
+  - schema-markup
+  - e-e-a-t
+  - geo
+  - poland

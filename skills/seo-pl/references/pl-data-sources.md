@@ -21,5 +21,5 @@ Places are worth setting up, and Bing's index also feeds Copilot and ChatGPT sea
 ## Tips
 
 - Search google.pl with the browser set to Polish (`hl=pl&gl=pl`) when checking SERPs; results from another country differ.
-- In GSC, group queries with `scripts/pl_keyword_forms.py` before reading them, otherwise one topic looks like twenty small ones.
+- In GSC, group queries with `"${CLAUDE_PLUGIN_ROOT}/scripts/seo-pl" run pl_keyword_forms.py` before reading them, otherwise one topic looks like twenty small ones.
 - Seasonality matters more than averages for many Polish shops (see the calendar in `pl-ecommerce.md`).

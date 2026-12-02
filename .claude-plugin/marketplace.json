@@ -6,13 +6,13 @@
     "url": "https://github.com/digicyfr"
   },
   "metadata": {
-    "description": "Polish-market SEO skill for Claude Code."
+    "description": "SEO for Polish websites and every other site: 30 sub-skills and 20 sub-agents with a built-in Polish-market layer."
   },
   "plugins": [
     {
       "name": "seo-pl",
       "source": "./",
-      "description": "Polish-market SEO: inflection and city cases, KRS/NIP/REGON with register lookup, Omnibus, RODO cookies, BLIK, Allegro/Ceneo, local directories, reports in Polish.",
+      "description": "SEO for Polish websites and every other site. 30 sub-skills (24 core + 1 orchestrator + 5 extension mirrors) and 20 sub-agents: technical SEO, Core Web Vitals, schema, content, AI search, local, e-commerce, backlinks and Search Console, plus a Polish layer: keyword inflection and city cases, KRS/NIP/REGON with the official register, regulamin, Omnibus, cookie consent, Polish directories, Allegro, Ceneo, BLIK and reports in Polish.",
       "author": {
         "name": "Azad Karipody Hamza, DigiCyfr, Cyfr sp. z o.o.",
         "url": "https://github.com/digicyfr"
@@ -23,8 +23,23 @@
         "seo",
         "polish",
         "poland",
+        "pozycjonowanie",
+        "audyt-seo",
+        "technical-seo",
         "local-seo",
-        "ecommerce"
+        "ecommerce",
+        "schema-markup",
+        "core-web-vitals",
+        "e-e-a-t",
+        "ai-search",
+        "geo",
+        "omnibus",
+        "krs",
+        "blik",
+        "allegro",
+        "ceneo",
+        "google-search-console",
+        "backlinks"
       ]
     }
   ]

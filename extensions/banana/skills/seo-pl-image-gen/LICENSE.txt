@@ -1,0 +1,5 @@
+MIT License - see the repository root LICENSE file for the complete terms.
+
+Copyright (c) 2026 Azad Karipody Hamza, DigiCyfr, Cyfr sp. z o.o. (Poland)
+Copyright (c) 2026 agricidaniel
+https://github.com/digicyfr/polish-seo-skill

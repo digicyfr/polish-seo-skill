@@ -1,0 +1,33 @@
+# CODEOWNERS for seo-pl
+#
+# Every change to this repository routes review to @digicyfr.
+# Sections below let us call out security-critical paths so a future
+# co-maintainer cannot accidentally land a change without the right
+# eyes on it.
+
+# Default owner — every file unless overridden below.
+*                                   @digicyfr
+
+# Security-critical: SSRF + DNS rebinding + credential handling.
+scripts/url_safety.py               @digicyfr
+scripts/google_auth.py              @digicyfr
+scripts/backlinks_auth.py           @digicyfr
+scripts/render_page.py              @digicyfr
+scripts/fetch_page.py               @digicyfr
+scripts/capture_screenshot.py       @digicyfr
+tests/test_url_safety.py            @digicyfr
+SECURITY.md                         @digicyfr
+
+# Release + distribution: install scripts and version pinning are the
+# supply-chain surface.
+install.sh                          @digicyfr
+install.ps1                         @digicyfr
+.claude-plugin/plugin.json          @digicyfr
+.claude-plugin/marketplace.json     @digicyfr
+requirements.txt                    @digicyfr
+pyproject.toml                      @digicyfr
+CITATION.cff                        @digicyfr
+
+# CI / governance.
+.github/                            @digicyfr
+tests/test_manifest_consistency.py  @digicyfr
