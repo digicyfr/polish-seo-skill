@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- `pl_site_checks.py` samples each page once: URLs that differ only in tracking parameters (`/contact?source=...`) count as one page, fetched at its canonical URL. On multilingual sites the Polish pages (`/pl` prefix or `lang=pl`) fill the sample first, starting from the Polish homepage.
+- `pl_site_checks.py` guesses "shop" only on real shop signals: a cart or checkout link, an add-to-cart control, a Product offer with a price, or a shop-only engine. `/products` pages and a BLIK mention no longer make an agency or B2B site a shop. `meta.shop_signals` lists what was found and where.
+- The delivery/payment legal link (`dostawa_platnosci`) must have an anchor or last path segment that reads like a policy page ("Dostawa i płatności", `/koszty-wysylki`), so service pages that mention delivery platforms or payment gateways no longer match.
+- The `seo-pl` launcher works from a plain shell (terminal, Bash tool): it infers the plugin data directory (`~/.claude/plugins/data/<plugin>-<marketplace>`) from its install path in `~/.claude/plugins/cache/`, so `CLAUDE_PLUGIN_ROOT` and `CLAUDE_PLUGIN_DATA` no longer need exporting.
+- `google_report.py`: when the PDF cannot be made (WeasyPrint without Pango) but other formats were written, the CLI prints a warning that says so. `docs/TROUBLESHOOTING.md` covers `brew install pango`.
+
 ## 1.0.1 (2026-12-02)
 
 - Windows: the Polish scripts (`pl_keyword_forms.py`, `pl_site_checks.py`, `pl_page_facts.py`) no longer crash when printing Polish letters on a Windows console; they switch their output to UTF-8.

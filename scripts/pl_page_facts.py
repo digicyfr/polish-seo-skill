@@ -15,6 +15,7 @@ import json
 import re
 import socket
 import sys
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -329,7 +330,7 @@ LEGAL_LINKS = {
     "polityka_prywatnosci": r"prywatno|privacy|rodo",
     "cookies": r"cookie|ciasteczk",
     "zwroty_odstapienie": r"zwrot|odst[aą]pieni",
-    "dostawa_platnosci": r"dostaw|wysy[łl]k|p[łl]atno",
+    "dostawa_platnosci": r"dostaw|wysy[łl]k|p[łl]atno|shipping|delivery|payment",
     "reklamacje": r"reklamac",
     "kontakt": r"kontakt|contact",
     "deklaracja_dostepnosci": r"dost[eę]pno[sś]",
@@ -365,6 +366,34 @@ def _hits(patterns, haystack):
     return sorted(k for k, p in patterns.items() if re.search(p, haystack, re.I))
 
 
+# "dostaw" and "płatno" also appear in service pages ("integracje z platformami
+# dostaw", "bramki płatności"). A delivery/payment policy link has an anchor or a
+# last path segment made only of policy words, such as "Dostawa i płatności",
+# /koszty-wysylki or /shipping-and-payment.
+POLICY_KEY_WORDS = {"dostawa", "dostawy", "dostawie", "dostaw", "wysylka", "wysylki", "wysylce", "platnosci",
+                    "platnosc", "platnosciach", "shipping", "delivery", "payment", "payments"}
+POLICY_WORDS = POLICY_KEY_WORDS | {"i", "oraz", "and", "formy", "forma", "sposoby", "sposob", "metody", "koszty",
+                                   "koszt", "czas", "zasady", "informacje", "o", "info", "methods", "costs",
+                                   "policy", "polityka", "zamowienia", "realizacja", "terminy"}
+
+
+def _fold(s):
+    s = s.replace("ł", "l").replace("Ł", "L")
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).lower()
+
+
+def _policy_words(text):
+    words = [w for w in re.split(r"[^a-z0-9]+", _fold(text)) if w]
+    return bool(words) and len(words) <= 6 and set(words) <= POLICY_WORDS and bool(set(words) & POLICY_KEY_WORDS)
+
+
+def looks_like_delivery_policy(url, text):
+    """True for a link to a delivery/payment policy page, not a page that only mentions delivery."""
+    segments = [seg for seg in urllib.parse.unquote(urllib.parse.urlparse(url).path).split("/") if seg]
+    last = re.sub(r"\.(?:html?|php|aspx?)$", "", segments[-1]) if segments else ""
+    return _policy_words(last) or _policy_words(text or "")
+
+
 def classify_legal_links(anchors, base):
     found = {}
     host = urllib.parse.urlparse(base).hostname
@@ -375,8 +404,67 @@ def classify_legal_links(anchors, base):
         hay = (urllib.parse.unquote(absu) + " " + text).lower()
         for key, pat in LEGAL_LINKS.items():
             if key not in found and re.search(pat, hay) and urllib.parse.urlparse(absu).hostname == host:
+                if key == "dostawa_platnosci" and not looks_like_delivery_policy(absu, text):
+                    continue
                 found[key] = {"url": absu, "text": text[:80]}
     return found
+
+
+CART_PATH_RE = re.compile(r"/(?:koszyk|cart|basket|checkout|kasa)(?:[/?#.]|$)", re.I)
+ADD_TO_CART_RE = re.compile(r"add[-_ ]to[-_ ]cart|addtocart|dodaj do koszyka|do koszyka|add_to_basket"
+                            r"|name=[\"']add-to-cart[\"']", re.I)
+PRICE_KEYS = ("price", "lowPrice", "highPrice")
+
+
+def _offer_has_price(offers):
+    for o in offers if isinstance(offers, list) else [offers]:
+        if isinstance(o, dict):
+            if any(str(o.get(k) or "").strip() for k in PRICE_KEYS):
+                return True
+            spec = o.get("priceSpecification")
+            if isinstance(spec, (dict, list)) and _offer_has_price(spec):
+                return True
+    return False
+
+
+def _product_offer_with_price(blocks):
+    def walk(node):
+        if isinstance(node, dict):
+            t = node.get("@type")
+            types = t if isinstance(t, list) else [t]
+            if any(x in ("Product", "ProductGroup") for x in types if isinstance(x, str)) \
+                    and _offer_has_price(node.get("offers")):
+                return True
+            return any(walk(v) for v in node.values())
+        if isinstance(node, list):
+            return any(walk(v) for v in node)
+        return False
+
+    for b in blocks:
+        try:
+            if walk(json.loads(b)):
+                return True
+        except json.JSONDecodeError:
+            continue
+    return False
+
+
+def shop_signals(anchors, html, jsonld_blocks, base):
+    """Signals that the site really sells online: a cart or checkout, an add-to-cart
+    control, or Product markup with a priced offer. A /products URL or a mention of
+    BLIK alone does not make a B2B or agency site a shop."""
+    signals = []
+    host = urllib.parse.urlparse(base).hostname
+    for href, _ in anchors:
+        absu = urllib.parse.urljoin(base, href or "")
+        if urllib.parse.urlparse(absu).hostname == host and CART_PATH_RE.search(urllib.parse.urlparse(absu).path):
+            signals.append("cart_or_checkout_link")
+            break
+    if ADD_TO_CART_RE.search(html):
+        signals.append("add_to_cart")
+    if _product_offer_with_price(jsonld_blocks):
+        signals.append("product_offer_with_price")
+    return signals
 
 
 def slug_issues(url):
@@ -507,6 +595,7 @@ def analyse(html, base_url, headers=None):
         "review_badges": [b for b in _hits(REVIEW_BADGES, raw_lower)
                           if b.split()[0].lower().replace(" ", "") not in site_host],
         "platform_signals": _hits(PLATFORMS, raw_lower + " " + header_text),
+        "shop_signals": shop_signals(p.anchors, html, p.jsonld, base_url),
         "generator": p.metas.get("generator"),
         "notes": notes,
     }

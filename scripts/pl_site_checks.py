@@ -48,6 +48,9 @@ PROPER_NAME_TAIL = re.compile(r"\s+(?:Główn\w*|Centraln\w*|Wschodni\w*|Zachodn
 LEGAL_KEYS_SHOP = ("regulamin", "polityka_prywatnosci", "cookies", "zwroty_odstapienie",
                    "dostawa_platnosci", "reklamacje", "kontakt")
 LEGAL_KEYS_SERVICE = ("polityka_prywatnosci", "cookies", "kontakt")
+# Engines that only run online shops. WooCommerce is left out: its plugin is
+# often installed on WordPress sites that sell nothing.
+SHOP_ENGINES = frozenset({"Shoper", "IdoSell", "PrestaShop", "Shopify", "Sky-Shop", "Magento", "Shoplo"})
 
 PRIORITY_PATTERNS = [
     ("contact", re.compile(r"kontakt|contact|o-nas|about", re.I)),
@@ -143,33 +146,119 @@ def _html_ok(p: dict[str, Any]) -> bool:
     return p.get("status") == 200 and p.get("_is_html", True) and not p.get("error")
 
 
+# Query parameters that select different content, kept when deduplicating the
+# sample. Everything else (?source=, ?utm_*, ?ref=) is a variant of the same page.
+CONTENT_PARAMS = frozenset({"lang", "hl", "id", "p", "page_id", "product_id", "products_id", "cat", "category_id"})
+LANG_CODES = frozenset("pl en de fr es it nl cs sk uk ru lt lv et hu ro bg hr sl sr sv da no nb fi pt el tr ja zh ko ar he"
+                       .split())
+LANG_SEGMENT_RE = re.compile(r"^([a-z]{2})(?:[-_][a-z]{2})?$", re.I)
+
+
+def _page_url(p: dict[str, Any]) -> str:
+    return p.get("final_url") or p["url"]
+
+
+def page_language(url: str) -> str | None:
+    """Language from a /xx or /xx-YY path prefix or a lang= / hl= parameter, else None."""
+    parsed = urllib.parse.urlparse(url)
+    first = next((seg for seg in parsed.path.split("/") if seg), "")
+    m = LANG_SEGMENT_RE.match(first)
+    if m and m.group(1).lower() in LANG_CODES:
+        return m.group(1).lower()
+    for key, value in urllib.parse.parse_qsl(parsed.query):
+        if key.lower() in ("lang", "hl", "language") and value[:2].lower() in LANG_CODES:
+            return value[:2].lower()
+    return None
+
+
+def _dedupe_key(url: str) -> tuple[str, str, tuple]:
+    parsed = urllib.parse.urlparse(url)
+    kept = tuple(sorted((k.lower(), v) for k, v in urllib.parse.parse_qsl(parsed.query)
+                        if k.lower() in CONTENT_PARAMS))
+    return ((parsed.hostname or "").lower(), parsed.path.rstrip("/") or "/", kept)
+
+
+def _same_page_canonical(p: dict[str, Any]) -> str | None:
+    """The page's canonical URL when it names the same page (same host and path key)."""
+    canon = p.get("canonical")
+    if isinstance(canon, list):
+        canon = canon[0] if canon else None
+    if not isinstance(canon, str) or not canon.startswith(("http://", "https://")):
+        return None
+    url = _page_url(p)
+    if _dedupe_key(canon)[:2] != _dedupe_key(url)[:2]:
+        return None
+    return canon
+
+
+def dedupe_pages(pages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One page per path, query string ignored except for content parameters.
+
+    85 crawled /en/contact?source=... URLs are one contact page. The kept entry is
+    a copy of the crawl record whose "_fetch" is the canonical URL when the page
+    declares one for itself, else the variant without a query string, else the
+    first variant. Order follows the first appearance of each path.
+    """
+    groups: dict[tuple, list[dict[str, Any]]] = {}
+    for p in pages:
+        groups.setdefault(_dedupe_key(_page_url(p)), []).append(p)
+    out = []
+    for variants in groups.values():
+        rep = next((v for v in variants if not urllib.parse.urlparse(_page_url(v)).query), variants[0])
+        canon = next((c for c in map(_same_page_canonical, variants) if c), None)
+        out.append({**rep, "_fetch": canon or _page_url(rep),
+                    "inlinks": sum(v.get("inlinks") or 0 for v in variants)})
+    return out
+
+
+def is_multilingual(pages: list[dict[str, Any]]) -> bool:
+    langs = {page_language(_page_url(p)) for p in pages}
+    return "pl" in langs and len(langs - {None}) > 1
+
+
 def pick_pages(crawl: dict[str, Any], max_pages: int, cities) -> list[tuple[str, str]]:
-    pages = [p for p in crawl.get("pages", []) if _html_ok(p)]
+    pages = dedupe_pages([p for p in crawl.get("pages", []) if _html_ok(p)])
     start = crawl.get("meta", {}).get("start_url")
     chosen: list[tuple[str, str]] = []
-    seen: set[str] = set()
+    seen: set[tuple] = set()
 
-    def add(url: str, why: str) -> None:
-        if url and url not in seen and len(chosen) < max_pages:
-            seen.add(url)
+    def add(p: dict[str, Any], why: str) -> None:
+        url = p["_fetch"]
+        key = _dedupe_key(url)
+        if url and key not in seen and len(chosen) < max_pages:
+            seen.add(key)
             chosen.append((url, why))
 
-    home = next((p for p in pages if p.get("url") == start or p.get("final_url") == start), pages[0] if pages else None)
+    # On a multilingual site the Polish checks are about the Polish version: run
+    # every category over the /pl (or lang=pl) pages first, then the rest.
+    multilingual = is_multilingual(pages)
+    if multilingual:
+        tiers = [[p for p in pages if page_language(_page_url(p)) == "pl"],
+                 [p for p in pages if page_language(_page_url(p)) != "pl"]]
+    else:
+        tiers = [pages]
+
+    home = next((p for p in pages if start in (p.get("url"), p.get("final_url"))), pages[0] if pages else None)
+    if multilingual:
+        pl_home = next((p for p in tiers[0] if urllib.parse.urlparse(_page_url(p)).path.strip("/").lower()
+                        in ("pl", "pl-pl")), None)
+        home = pl_home or home
     if home:
-        add(home.get("final_url") or home["url"], "homepage")
-    for why, pat in PRIORITY_PATTERNS[:2]:
-        for p in pages:
-            if pat.search(p.get("final_url") or p["url"]):
-                add(p.get("final_url") or p["url"], why)
-    products = [p for p in pages if "Product" in (p.get("schema_types") or [])
-                or PRIORITY_PATTERNS[2][1].search(p.get("final_url") or p["url"])]
-    for p in products[: max(3, max_pages // 5)]:
-        add(p.get("final_url") or p["url"], "product")
-    for p in pages:
-        if location_city(p.get("final_url") or p["url"], p.get("title") or "", p.get("h1") or [], cities):
-            add(p.get("final_url") or p["url"], "location")
-    for p in sorted(pages, key=lambda x: -(x.get("inlinks") or 0)):
-        add(p.get("final_url") or p["url"], "well_linked")
+        add(home, "homepage")
+    for tier in tiers:
+        for why, pat in PRIORITY_PATTERNS[:2]:
+            for p in tier:
+                if pat.search(_page_url(p)):
+                    add(p, why)
+        products = [p for p in tier if "Product" in (p.get("schema_types") or [])
+                    or PRIORITY_PATTERNS[2][1].search(_page_url(p))]
+        for p in products[: max(3, max_pages // 5)]:
+            add(p, "product")
+        for p in tier:
+            if location_city(_page_url(p), p.get("title") or "", p.get("h1") or [], cities):
+                add(p, "location")
+        for p in sorted(tier, key=lambda x: -(x.get("inlinks") or 0)):
+            add(p, "well_linked")
     return chosen
 
 
@@ -212,6 +301,7 @@ def analyse_site(crawl: dict[str, Any], fetch: Callable[[str], tuple[str, dict]]
     legal_found: dict[str, str] = {}
     phones, tel_bad, postcodes = set(), set(), set()
     payments, delivery, platforms, consent_tools, badges = set(), set(), set(), set(), set()
+    shop_found: dict[str, str] = {}
     capitals, prechecked, odr, non_pl, low_diacritics, omnibus_missing = [], [], [], [], [], []
     gtag_consent_pages, consent_default_pages, product_pages = [], [], []
     start_host = facts._base_domain(urllib.parse.urlparse(start).hostname)
@@ -246,6 +336,8 @@ def analyse_site(crawl: dict[str, Any], fetch: Callable[[str], tuple[str, dict]]
         payments.update(f["payments"])
         delivery.update(f["delivery"])
         platforms.update(f["platform_signals"])
+        for sig in f.get("shop_signals", []):
+            shop_found.setdefault(sig, final)
         consent_tools.update(f["consent"]["tools"])
         badges.update(f["review_badges"])
         if f["consent"]["gtag_consent_call"]:
@@ -268,8 +360,10 @@ def analyse_site(crawl: dict[str, Any], fetch: Callable[[str], tuple[str, dict]]
             if "parked" in n and n not in out["notes"]:
                 out["notes"].append(n)
 
-    is_shop = bool(product_pages or payments or {"WooCommerce", "Shoper", "IdoSell", "PrestaShop", "Shopify",
-                                                  "Sky-Shop", "Magento", "Shoplo"} & platforms)
+    # Product-looking URLs and payment names (BLIK, PayU) also appear on agency and
+    # B2B sites. "shop" needs a cart, checkout, add-to-cart control, a priced
+    # Product offer, or a dedicated shop engine.
+    is_shop = bool(shop_found or SHOP_ENGINES & platforms)
     wanted = LEGAL_KEYS_SHOP if is_shop else LEGAL_KEYS_SERVICE
     by_type: dict[str, list] = {}
     for rec in ids.values():
@@ -298,7 +392,9 @@ def analyse_site(crawl: dict[str, Any], fetch: Callable[[str], tuple[str, dict]]
 
     out.update({
         "meta": {"start_url": start, "pages_in_crawl": len(pages), "pages_checked": len(checked),
-                 "checked": checked, "fetch_errors": errors, "site_type_guess": "shop" if is_shop else "service"},
+                 "checked": checked, "fetch_errors": errors, "site_type_guess": "shop" if is_shop else "service",
+                 "shop_signals": shop_found,
+                 "multilingual_polish_first": is_multilingual(dedupe_pages([p for p in pages if _html_ok(p)]))},
         "city_cases": {"issues": city_issues, "location_pages": location_pages},
         "slugs": {"pages_with_issues": slug_pages},
         "language": {"html_lang_not_polish": non_pl, "almost_no_polish_letters": low_diacritics},
