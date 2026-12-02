@@ -336,7 +336,7 @@ LEGAL_LINKS = {
 }
 
 PAYMENTS = {"BLIK": r"\bblik\b", "Przelewy24": r"przelewy24|\bp24\b", "PayU": r"\bpayu\b", "Tpay": r"\btpay\b",
-            "PayPo": r"\bpaypo\b", "Paynow": r"\bpaynow\b", "Google Pay": r"google ?pay", "Apple Pay": r"apple ?pay",
+            "PayPo": r"\bpaypo\b", "karta (Visa/Mastercard)": r"\bvisa\b|mastercard", "Paynow": r"\bpaynow\b", "Google Pay": r"google ?pay", "Apple Pay": r"apple ?pay",
             "PayPal": r"paypal", "raty": r"\braty\b|na raty"}
 DELIVERY = {"InPost/Paczkomat": r"inpost|paczkomat", "DPD": r"\bdpd\b", "DHL": r"\bdhl\b", "GLS": r"\bgls\b",
             "Poczta Polska": r"poczta polska|pocztex", "ORLEN Paczka": r"orlen ?paczka", "odbiór osobisty": r"odbi[oó]r osobisty"}
@@ -461,9 +461,21 @@ def analyse(html, base_url, headers=None):
         notes.append("almost no Polish diacritics in a long text: content may be written without ą/ę/ł etc., or not in Polish")
     if PARKED_RE.search(p.title) or PARKED_RE.search(text[:3000]):
         notes.append("page looks like a parked or for-sale domain: do not audit it as a working site")
+    try:  # city-name cases ("w Kraków" -> "w Krakowie"); needs data/pl-cities.json
+        import pl_site_checks as _sc
+        _pats = _sc._build_city_patterns(_sc.load_cities())
+        city_cases = []
+        for field, value in [("title", p.title), ("meta_description", p.metas.get("description") or "")] + \
+                [("h1", h) for h in p.h1] + [("text", text)]:
+            for issue in _sc.city_case_issues(" ".join(value.split()), _pats):
+                if not any(c["found"] == issue["found"] and c["field"] == field for c in city_cases):
+                    city_cases.append({"field": field, **issue})
+    except (ImportError, OSError, ValueError):
+        city_cases = None
     return {
         "url": base_url,
         "html_lang": p.html_lang,
+        "city_cases": city_cases,
         "title": " ".join(p.title.split()),
         "meta_description": p.metas.get("description"),
         "meta_robots": p.metas.get("robots"),

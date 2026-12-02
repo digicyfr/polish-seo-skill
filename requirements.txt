@@ -31,3 +31,8 @@ google-auth-httplib2>=0.4.2,<1.0.0           # Compatibility floor for current g
 PySocks>=1.7.1,<2.0.0                        # httplib2 needs it to honour HTTPS_PROXY
 google-analytics-data>=0.18.0,<1.0.0         # No known CVEs
 google-ads>=33.0.0,<40.0.0                   # Direct import in keyword_planner.py
+
+# Intel Macs: cryptography 49 and later publish macOS wheels for arm64 only, so
+# pip falls back to a Rust source build that fails without a matching toolchain.
+# 48.0.1 is the newest release with a universal2 wheel. Other platforms are unpinned.
+cryptography<49 ; sys_platform == "darwin" and platform_machine == "x86_64"

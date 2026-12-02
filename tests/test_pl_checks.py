@@ -145,3 +145,12 @@ def test_cities_data_is_well_formed():
     for c in cities:
         assert c["loc"].split(" ")[0] in ("w", "we"), c
         assert c["gen"].split(" ")[0] in ("z", "ze"), c
+
+
+def test_page_facts_reports_city_cases_and_cards():
+    f = facts.analyse(SHOP_HOME, "https://kwiaty.example.pl/")
+    found = {(c["field"], c["expected"]) for c in f["city_cases"]}
+    assert ("title", "w Krakowie") in found and ("h1", "w Krakowie") in found
+    assert ("meta_description", "do Gdańska") in found
+    f2 = facts.analyse("<html><body>Płatność kartą Visa</body></html>", "https://x.example.pl/")
+    assert "karta (Visa/Mastercard)" in f2["payments"]
