@@ -2,34 +2,65 @@
   <img src="assets/hero.svg" width="1200" alt="SEO-PL: full SEO audits with 20 agents, plus what others miss on Polish sites: grammar, company data, Omnibus, BLIK, local directories." />
 </p>
 
+<h3 align="center">SEO for Polish websites, and every other site, inside Claude Code.</h3>
+
 <p align="center">
-  <b>SEO for Polish websites, and every other site, inside Claude Code.</b><br />
-  30 sub-skills and 20 specialist agents. Reports in Polish. MIT licensed.
+  30 sub-skills and 20 specialist agents that audit a site in parallel.<br />
+  Reports in Polish, ready for your client. Free and MIT licensed.
 </p>
 
 <p align="center">
+  <a href="https://github.com/digicyfr/polish-seo-skill/actions/workflows/ci.yml"><img src="https://github.com/digicyfr/polish-seo-skill/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
+  <a href="https://github.com/digicyfr/polish-seo-skill/releases/latest"><img src="https://img.shields.io/github/v/release/digicyfr/polish-seo-skill?color=dc143c" alt="Latest release" /></a>
   <a href="https://claude.com/product/claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-d97757" alt="Claude Code plugin" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
-  <img src="https://img.shields.io/badge/Made%20for-Poland%20%F0%9F%87%B5%F0%9F%87%B1-dc143c" alt="Made for Poland" />
-  <img src="https://img.shields.io/badge/tests-4900%2B%20passing-2ea44f" alt="Over 4900 tests passing" />
+  <img src="https://img.shields.io/badge/tests-4900%2B-2ea44f" alt="Over 4900 tests" />
   <img src="https://img.shields.io/badge/python-3.11%20to%203.14-3776ab" alt="Python 3.11 to 3.14" />
+  <img src="https://img.shields.io/badge/Made%20in-Poland%20%F0%9F%87%B5%F0%9F%87%B1-dc143c" alt="Made in Poland" />
 </p>
 
 <p align="center">
+  <a href="#quick-start">Quick start</a> ·
   <a href="#why-seo-pl">Why</a> ·
   <a href="#how-an-audit-works">How it works</a> ·
+  <a href="#what-the-report-looks-like">Report</a> ·
   <a href="#commands">Commands</a> ·
   <a href="#the-polish-layer">Polish layer</a> ·
-  <a href="#install">Install</a> ·
   <a href="#faq">FAQ</a> ·
-  <a href="#po-polsku">Po polsku</a>
+  <a href="#contributors">Contributors</a> ·
+  <a href="#po-polsku">🇵🇱 Po polsku</a>
 </p>
 
 ---
 
-**SEO-PL is a free SEO plugin for Claude Code.** Give it any website and it runs a full audit: technical SEO, Core Web Vitals, content quality, structured data, AI search, local SEO, e-commerce, backlinks and more, then hands you a prioritised action plan with ready-to-paste fixes.
+**SEO-PL is a free SEO plugin for Claude Code.** Give it any website and it runs a full audit: technical SEO, Core Web Vitals, content quality, structured data, AI search, local SEO, e-commerce, backlinks and more. Then it hands you a prioritised action plan with ready-to-paste fixes.
 
-For Polish websites it goes further than any generic tool. It knows that Polish inflects every noun, that a shop needs a regulamin and an Omnibus price, that a company footer must show its KRS and NIP, and that Polish buyers look for BLIK and Paczkomat. It checks all of it with code, compares company data with the official KRS register, and writes the report in Polish, ready for your client.
+For Polish websites it goes further than any generic tool. It knows that Polish inflects every noun, that a shop needs a regulamin and an Omnibus price, that a company footer must show its KRS and NIP, and that Polish buyers look for BLIK and Paczkomat. It checks all of it with code, compares company data with the official KRS register, and writes the report in Polish.
+
+## Quick start
+
+Inside [Claude Code](https://claude.com/product/claude-code):
+
+```bash
+/plugin marketplace add digicyfr/polish-seo-skill
+/plugin install seo-pl@digicyfr-polish-seo
+/seo-pl setup
+```
+
+Then run your first audit:
+
+```bash
+/seo-pl audit https://twojafirma.pl
+```
+
+Or just ask in plain words: *"Zrób audyt SEO strony kwiaciarnia.pl"*. More install options are in [Install](#install).
+
+## Who it is for
+
+- **SEO agencies and freelancers in Poland:** client-ready audits in Polish in minutes, with fixes your client's developer can paste in.
+- **Shop owners:** WooCommerce, Shoper, IdoSell, PrestaShop and Shopify stores, checked for SEO and for the Polish consumer rules that cost trust and sales.
+- **Local businesses:** hairdressers, dentists, florists, workshops. Google Business Profile, Polish directories and city pages that read naturally.
+- **Anyone else:** the universal audit works on any site in any country, with the report in English.
 
 ## Why SEO-PL
 
@@ -44,6 +75,7 @@ For Polish websites it goes further than any generic tool. It knows that Polish 
 | Local citations | Yelp, BBB | Panorama Firm, pkt.pl, Aleo, ZnanyLekarz, Booksy |
 | Marketplaces and payments | Amazon, PayPal | Allegro, Ceneo, BLIK, Przelewy24, InPost |
 | Report language | English | Polish (or English when you ask) |
+| Price | monthly subscription | free, runs on your Claude plan |
 
 ## How an audit works
 
@@ -51,10 +83,40 @@ For Polish websites it goes further than any generic tool. It knows that Polish 
   <img src="assets/how-it-works.svg" width="1200" alt="Four stages: crawl the site once, collect Polish facts and check the KRS register, run specialist agents in parallel, merge everything into one report in Polish." />
 </p>
 
-1. **Crawl once.** Up to 500 pages, robots.txt and sitemaps respected. Every agent reads the same saved data.
+1. **Crawl once.** Up to 500 pages, robots.txt and sitemaps respected. Every agent reads the same saved data, so the site is not hit 18 times.
 2. **Polish facts.** A script checks every title and H1 for wrong city cases, validates NIP and REGON checksums, looks up the KRS register, and finds legal pages, Omnibus wording, consent problems, payments and delivery. Facts come from code, so the same site gives the same findings every run.
 3. **Specialists in parallel.** Up to 18 agents work at once: technical, content, schema, performance, AI search, keywords, sitemap, backlinks, visual, and for Polish sites the legal, local and e-commerce specialists with their Polish checks.
-4. **One report.** A health score, priorities (Krytyczne, Wysokie, Średnie, Niskie), quick wins with a way to check each one worked, a folder of ready-to-paste fixes, and a "Do potwierdzenia" list for anything that could not be verified. Markdown, PDF, HTML and Excel.
+4. **One report.** A health score, priorities, quick wins with a way to check each one worked, a folder of ready-to-paste fixes, and a "Do potwierdzenia" list for anything that could not be verified. Markdown, PDF, HTML and Excel.
+
+## What the report looks like
+
+An example of the summary a Polish audit starts with (shortened, sample data):
+
+```markdown
+# Audyt SEO: kwiaciarnia-przyklad.pl
+
+Ocena ogólna: 64/100
+
+| Obszar                    | Ocena |
+|---------------------------|-------|
+| Techniczne SEO            | 71    |
+| Treść                     | 58    |
+| Rynek polski i zaufanie   | 49    |
+| Dane strukturalne         | 40    |
+
+## Krytyczne
+1. Tytuł strony głównej: „Kwiaciarnia w Kraków”. Poprawnie: „Kwiaciarnia w Krakowie”.
+2. Brak widocznej informacji o najniższej cenie z 30 dni przy 14 produktach w promocji.
+
+## Szybkie wygrane
+- Dodaj NIP, REGON i KRS do stopki (dane z rejestru KRS w folderze fixes/).
+  Jak sprawdzić: stopka na każdej stronie pokazuje trzy numery.
+
+## Do potwierdzenia
+- Czy sklep sprzedaje konsumentom poza Polską (wpływa na wymagania regulaminu).
+```
+
+Every finding names the page and the evidence it rests on. Legal findings say "brak widocznej informacji" (no visible information), never "breach of law".
 
 ## Commands
 
@@ -62,8 +124,8 @@ For Polish websites it goes further than any generic tool. It knows that Polish 
 |---|---|
 | `/seo-pl audit <url>` | Full site audit with parallel agents |
 | `/seo-pl page <url>` | One page in depth |
-| `/seo-pl legal <url>` | **Polish** company data, register check, regulamin, Omnibus, cookie consent |
-| `/seo-pl keywords <file>` | **Polish** keyword grouping by base form, city cases, keyword-to-page map |
+| `/seo-pl legal <url>` | 🇵🇱 Company data, register check, regulamin, Omnibus, cookie consent |
+| `/seo-pl keywords <file>` | 🇵🇱 Keyword grouping by base form, city cases, keyword-to-page map |
 | `/seo-pl local <url>` | Local SEO: Google Business Profile, NAP, reviews, Polish directories |
 | `/seo-pl ecommerce <url>` | Shops: product schema, Allegro, Ceneo, BLIK, InPost, Omnibus |
 | `/seo-pl technical <url>` | Crawlability, indexing, security, URLs, Core Web Vitals |
@@ -89,7 +151,7 @@ Optional extensions add DataForSEO, Ahrefs, SE Ranking, Profound, Bing Webmaster
 
 ## The Polish layer
 
-Built into every specialist, switched on automatically when the site is Polish (a `.pl` domain, Polish text, a Polish company or PLN prices) or when you write in Polish.
+Built into every specialist and switched on automatically when the site is Polish (a `.pl` domain, Polish text, a Polish company or PLN prices) or when you write in Polish.
 
 <table>
 <tr>
@@ -112,7 +174,7 @@ Built into every specialist, switched on automatically when the site is Polish (
 
 **Shops**
 - Omnibus 30-day lowest price on discounted products
-- BLIK, Przelewy24, PayU, InPost Paczkomat, DPD, ORLEN Paczka
+- BLIK, Przelewy24, PayU, cards, InPost Paczkomat, DPD, ORLEN Paczka
 - Allegro and Ceneo presence, Ceneo "Zaufane Opinie"
 - WooCommerce, Shoper, IdoSell, PrestaShop and Sky-Shop detection
 
@@ -126,11 +188,13 @@ Built into every specialist, switched on automatically when the site is Polish (
 </tr>
 </table>
 
-Legal findings say "brak widocznej informacji" (no visible information), never "breach of law": the plugin finds gaps and recommends a lawyer where the stakes are real. Legal references were checked against consolidated statute texts.
+The plugin finds gaps and recommends a lawyer where the stakes are real. Legal references were checked against consolidated statute texts.
 
 ## Install
 
-You need [Claude Code](https://claude.com/product/claude-code) 1.0.33 or newer, Python 3.11 to 3.14, and Node.js. Run these three commands inside Claude Code:
+You need [Claude Code](https://claude.com/product/claude-code) 1.0.33 or newer, Python 3.11 to 3.14, and Node.js.
+
+**As a plugin (recommended).** Run inside Claude Code:
 
 ```bash
 /plugin marketplace add digicyfr/polish-seo-skill
@@ -138,7 +202,7 @@ You need [Claude Code](https://claude.com/product/claude-code) 1.0.33 or newer, 
 /seo-pl setup
 ```
 
-`/seo-pl setup` prepares the plugin's own Python environment and a headless browser without touching the rest of your system. `/seo-pl doctor` checks it any time.
+`/seo-pl setup` prepares the plugin's own Python environment and a headless browser without touching the rest of your system. `/seo-pl doctor` checks it any time. To update later, run `/plugin marketplace update digicyfr-polish-seo`.
 
 <details>
 <summary><b>Manual install: macOS and Linux</b></summary>
@@ -164,16 +228,15 @@ powershell -ExecutionPolicy Bypass -File polish-seo-skill\install.ps1
 
 </details>
 
-**Your first audit:**
+**More examples:**
 
 ```bash
 /seo-pl audit https://twojafirma.pl          # full audit, report in Polish
 /seo-pl legal https://sklep.pl               # company data, regulamin, Omnibus, cookies
 /seo-pl keywords frazy.txt                   # group Polish keywords
+/seo-pl local https://fryzjer-krakow.pl      # Google Business Profile and Polish directories
 /seo-pl audit https://example.com            # any site, report in English
 ```
-
-Or just ask in plain words: *"Zrób audyt SEO strony kwiaciarnia.pl"*.
 
 ## FAQ
 
@@ -218,12 +281,57 @@ All specialist agents default to Sonnet to keep parallel audits fast and afforda
 </details>
 
 <details>
+<summary><b>Setup fails on an Intel Mac. What now?</b></summary>
+<br />
+
+Newer `cryptography` releases ship no ready-made builds for Intel Macs. SEO-PL pins an older version there automatically; if you installed an early copy, run `/plugin marketplace update digicyfr-polish-seo` and then `/seo-pl setup` again. More fixes are in [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
+
+</details>
+
+<details>
 <summary><b>How do I uninstall it?</b></summary>
 <br />
 
-Plugin install: `/plugin uninstall seo-pl@digicyfr-polish-seo`. Manual install: run `polish-seo-skill/uninstall.sh` (or `uninstall.ps1`). It removes only `seo-pl` skills and agents. Credentials in `~/.config/seo-pl/` stay until you delete them.
+Plugin install: `/plugin uninstall seo-pl@digicyfr-polish-seo`. Manual install: run `polish-seo-skill/uninstall.sh` (or `uninstall.ps1`). It removes only `seo-pl` skills and agents, so other SEO skills you have stay untouched. Credentials in `~/.config/seo-pl/` stay until you delete them.
 
 </details>
+
+## Roadmap
+
+- Polish search volumes from Senuto and DataForSEO Poland
+- All Polish towns and city districts, not only the 90 largest cities
+- More Polish directories and review sites: Oferteo, Opineo, Trusted Shops
+- Accessibility act (EAA) checks for shops
+- VAT white list and CEIDG lookups for sole traders
+- Branded PDF reports for agencies, and a before-and-after comparison of two audits
+
+Have an idea? [Open an issue](https://github.com/digicyfr/polish-seo-skill/issues).
+
+## Contributors
+
+<table>
+<tr>
+<td align="center" width="33%" valign="top">
+<b>Azad Karipody Hamza</b><br />
+<sub>Author and maintainer</sub><br />
+<sub>Product, Polish SEO practice, testing</sub>
+</td>
+<td align="center" width="33%" valign="top">
+<a href="https://github.com/digicyfr"><img src="https://github.com/digicyfr.png?size=80" width="80" alt="DigiCyfr" /><br /><b>DigiCyfr</b></a><br />
+<sub>Development and SEO agency</sub><br />
+<sub>Audits, fixes, releases</sub>
+</td>
+<td align="center" width="33%" valign="top">
+<b>Cyfr sp. z o.o.</b><br />
+<sub>Publisher</sub><br />
+<sub>Poland 🇵🇱</sub>
+</td>
+</tr>
+</table>
+
+Want to contribute? Bug reports, new Polish checks, cities and directory data are all welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), open an issue or send a pull request; every pull request runs the full test suite. Security problems go to [SECURITY.md](SECURITY.md). The full list is in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
+If SEO-PL saves you time, a ⭐ on GitHub helps other Polish SEOs find it.
 
 ---
 
@@ -251,20 +359,10 @@ Potem wystarczy napisać: *„Zrób audyt SEO sklepu kwiaciarnia.pl”* albo `/s
 
 Raport jest po polsku: ocena punktowa, priorytety (Krytyczne → Niskie), szybkie wygrane z miernikami, gotowe poprawki do wklejenia i lista „Do potwierdzenia”. *Raport nie stanowi porady prawnej.*
 
+**Autorzy:** Azad Karipody Hamza, DigiCyfr, Cyfr sp. z o.o. (Polska). Zgłoszenia i propozycje mile widziane w zakładce [Issues](https://github.com/digicyfr/polish-seo-skill/issues).
+
 ---
-
-## Authors
-
-| | Role |
-|---|---|
-| **Azad Karipody Hamza** | Author and maintainer |
-| **[DigiCyfr](https://github.com/digicyfr)** | Development, Polish SEO practice |
-| **Cyfr sp. z o.o.** (Poland) | Publisher |
-
-*Autorzy: Azad Karipody Hamza, DigiCyfr, Cyfr sp. z o.o. (Polska).*
-
-Contributions are welcome: open an issue or a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE). The full copyright notices are in the LICENSE file.

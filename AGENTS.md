@@ -188,5 +188,4 @@ extensions/                # 11 extensions. 5 MCP: DataForSEO, Firecrawl, Banana
 ## Credits
 
 Maintained by Azad Karipody Hamza, [DigiCyfr](https://github.com/digicyfr) and Cyfr sp. z o.o. (Poland).
-v1.9.0 community contributions by Lutfiya Miller, Chris Muller, Florian Schmitz,
-Dan Colta, and Matej Marjanovic. See [CONTRIBUTORS.md](CONTRIBUTORS.md).
+See [CONTRIBUTORS.md](CONTRIBUTORS.md).

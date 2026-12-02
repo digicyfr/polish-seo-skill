@@ -26,13 +26,13 @@ section in every specialist. Reports for Polish sites are written in Polish.
 ```
 seo-pl/
   CLAUDE.md                          # Project instructions (this file)
-  CONTRIBUTORS.md                    # Community credits (Pro Hub Challenge)
+  CONTRIBUTORS.md                    # Authors and contributors
   AGENTS.md                          # Multi-platform agent instructions (Cursor, Antigravity)
   .claude-plugin/
     plugin.json                    # Plugin manifest (v1.0.0)
     marketplace.json               # Marketplace catalog for distribution
   skills/                            # 30 sub-skills (auto-discovered)
-    seo/                           # Main orchestrator skill
+    seo-pl/                        # Main orchestrator skill
       SKILL.md                     # Entry point, routing table, core rules
       references/                  # On-demand knowledge files (17 files)
     seo-pl-audit/SKILL.md            # Full site audit with parallel agents
@@ -57,17 +57,17 @@ seo-pl/
       SKILL.md
       references/                # API reference files (11 files)
     seo-pl-backlinks/SKILL.md      # Backlink profile analysis
-    seo-pl-cluster/                 # Semantic topic clustering (v1.9.0, by Lutfiya Miller)
+    seo-pl-cluster/                 # Semantic topic clustering
       SKILL.md
       references/                # Clustering methodology, architecture, workflow
       templates/                 # cluster-map.html interactive visualization
-    seo-pl-sxo/                     # Search Experience Optimization (v1.9.0, by Florian Schmitz)
+    seo-pl-sxo/                     # Search Experience Optimization
       SKILL.md
       references/                # Page-type taxonomy, user stories, personas, wireframes
-    seo-pl-drift/                   # SEO drift monitoring (v1.9.0, by Dan Colta)
+    seo-pl-drift/                   # SEO drift monitoring
       SKILL.md
       references/                # Comparison rules (17 rules, 3 severity levels)
-    seo-pl-ecommerce/               # E-commerce SEO (v1.9.0, by Matej Marjanovic)
+    seo-pl-ecommerce/               # E-commerce SEO
       SKILL.md
       references/                # Marketplace API endpoints
     seo-pl-dataforseo/SKILL.md     # Live SEO data via DataForSEO MCP (extension mirror)
@@ -97,6 +97,7 @@ seo-pl/
     seo-pl-sxo.md                   # Search experience optimization
     seo-pl-drift.md                 # SEO drift monitoring
     seo-pl-ecommerce.md             # E-commerce SEO analysis
+    seo-pl-legal.md                 # Polish company data, legal pages, Omnibus, consent, trust
   hooks/                           # Quality gate hooks
     hooks.json                   # PreToolUse guard (pretool-guard.py) and PostToolUse schema validation (validate-schema.py)
   scripts/                         # 72 Python execution scripts
