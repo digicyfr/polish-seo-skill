@@ -126,14 +126,14 @@ def test_blocked_crawl_is_reported(tmp_path):
     crawl = tmp_path / "crawl.json"
     crawl.write_text(json.dumps({"meta": {"crawl_blocked_reason": "robots.txt unreachable"}, "pages": []}))
     out = subprocess.run([sys.executable, str(ROOT / "scripts" / "pl_site_checks.py"), "--crawl", str(crawl)],
-                         capture_output=True, text=True, check=True)
+                         capture_output=True, text=True, encoding="utf-8", check=True)
     assert json.loads(out.stdout)["error"] == "crawl was blocked"
 
 
 def test_keyword_forms_groups_city_cases():
     words = "fryzjer kraków\nfryzjer w krakowie\nfryzjerzy kraków\nkoloryzacja włosów kraków\n"
     out = subprocess.run([sys.executable, str(ROOT / "scripts" / "pl_keyword_forms.py"), "-", "--json"],
-                         input=words, capture_output=True, text=True, check=True)
+                         input=words, capture_output=True, text=True, encoding="utf-8", check=True)
     groups = json.loads(out.stdout)["groups"]
     fryzjer = next(g for g in groups if "fryzjer w krakowie" in g["variants"])
     assert set(fryzjer["variants"]) >= {"fryzjer kraków", "fryzjer w krakowie", "fryzjerzy kraków"}

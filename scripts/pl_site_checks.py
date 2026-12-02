@@ -322,7 +322,19 @@ def analyse_site(crawl: dict[str, Any], fetch: Callable[[str], tuple[str, dict]]
     return out
 
 
+
+def _utf8_stdio():
+    """Polish text must print on Windows consoles too, whose default code page cannot encode it."""
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure:
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (ValueError, OSError):
+                pass
+
 def main(argv: list[str] | None = None) -> int:
+    _utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--crawl", required=True, help="crawl-summary.json written by crawl_site.py")
     ap.add_argument("--max-pages", type=int, default=DEFAULT_MAX_PAGES,

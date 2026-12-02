@@ -85,7 +85,19 @@ def make_keyer():
         return "approximate", key
 
 
+
+def _utf8_stdio():
+    """Polish text must print on Windows consoles too, whose default code page cannot encode it."""
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure:
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (ValueError, OSError):
+                pass
+
 def main():
+    _utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("path", help="keyword file, or - for stdin")
     ap.add_argument("--json", action="store_true")

@@ -51,8 +51,6 @@ import unlighthouse_run as ul  # noqa: E402
 import url_safety as us  # noqa: E402
 
 
-
-
 def _html_resp(html: str, url: str, status: int = 200) -> dict:
     return {
         "status": status,
