@@ -7,6 +7,8 @@ set -euo pipefail
 # It lives in scripts/ rather than bin/ because hosted marketplaces reject any
 # plugin that ships a top-level bin/ directory. Skills, agents, and hooks call
 # it as "${CLAUDE_PLUGIN_ROOT}/scripts/seo-pl"; runtime.py is a sibling.
+# Run from a plain shell, where Claude Code sets neither CLAUDE_PLUGIN_ROOT nor
+# CLAUDE_PLUGIN_DATA, runtime.py infers both from this file's location.
 launcher_dir="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && (pwd -W 2>/dev/null || pwd -P))"
 runtime="${launcher_dir}/runtime.py"
 

@@ -106,8 +106,29 @@ def _requirements_hash(root: Path) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
+def _cache_install_data_dir(root: Path) -> Path | None:
+    """Return the data directory Claude Code gives a plugin installed in its cache.
+
+    Claude Code installs a plugin at ``<plugins>/cache/<marketplace>/<plugin>/<version>/``
+    and sets ``CLAUDE_PLUGIN_DATA`` to ``<plugins>/data/<plugin>-<marketplace>/`` for
+    skills, agents and hooks. A plain shell (the Bash tool, a terminal) sets neither
+    variable, so the launcher infers the same directory from its own location;
+    otherwise it would look for the runtime somewhere ``/seo-pl setup`` never wrote.
+    """
+    parts = root.resolve().parts
+    if len(parts) < 6 or parts[-4] != "cache":
+        return None
+    marketplace, plugin = parts[-3], parts[-2]
+    if not (root / ".claude-plugin" / "plugin.json").is_file():
+        return None
+    name = re.sub(r"[^A-Za-z0-9_.-]", "-", f"{plugin}-{marketplace}")
+    return Path(*parts[:-4]) / "data" / name
+
+
 def _is_plugin(root: Path) -> bool:
     if os.environ.get("CLAUDE_PLUGIN_DATA") or os.environ.get("CLAUDE_PLUGIN_ROOT"):
+        return True
+    if _cache_install_data_dir(root) is not None:
         return True
     return (root / ".claude-plugin" / "plugin.json").is_file() and not (root / ".git").exists()
 
@@ -132,6 +153,9 @@ def _data_dir(root: Path) -> tuple[Path, str]:
     plugin_data = os.environ.get("CLAUDE_PLUGIN_DATA")
     if plugin_data:
         return _configured_data_dir(plugin_data), "plugin"
+    inferred = _cache_install_data_dir(root)
+    if inferred is not None:
+        return _configured_data_dir(str(inferred)), "plugin-inferred"
     if _is_plugin(root):
         if sys.platform == "win32":
             base = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
@@ -210,6 +234,7 @@ def _status(root: Path) -> dict[str, Any]:
         "plugin_version": expected["plugin_version"],
         "browser_ready": bool(state.get("browser_ready")) and browser_installed,
         "reasons": reasons,
+        "root": root,
         "data_dir": data_dir,
         "venv": venv,
         "python_path": python,
@@ -248,6 +273,11 @@ def _safe_env(status: dict[str, Any]) -> dict[str, str]:
     env["PYTHONUTF8"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
     env["PLAYWRIGHT_BROWSERS_PATH"] = str(status["data_dir"] / "ms-playwright")
+    if status.get("mode") == "plugin-inferred":
+        # Scripts started from a plain shell see the same plugin paths as
+        # those started by Claude Code.
+        env.setdefault("CLAUDE_PLUGIN_ROOT", str(status["root"]))
+        env.setdefault("CLAUDE_PLUGIN_DATA", str(status["data_dir"]))
     if sys.platform == "darwin":
         fallback = _darwin_library_fallback(env.get("DYLD_FALLBACK_LIBRARY_PATH"))
         if fallback:

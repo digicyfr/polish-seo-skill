@@ -27,7 +27,7 @@ kapitał zakładowy 5 000 zł. Tel. 600 123 456 <a href="tel:600123456">zadzwoń
 </body></html>"""
 
 PRODUCT = """<!doctype html><html lang="pl"><head><title>Bukiet róż</title>
-<script type="application/ld+json">{"@type":"Product","offers":{"priceCurrency":"PLN"}}</script></head>
+<script type="application/ld+json">{"@type":"Product","offers":{"priceCurrency":"PLN","price":"160.00"}}</script></head>
 <body><h1>Bukiet róż</h1><p>Promocja -20%</p><del>200 zł</del> 160 zł""" + " tekst" * 50 + "</body></html>"
 
 

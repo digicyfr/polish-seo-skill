@@ -64,6 +64,51 @@ For a manual install, run:
 
 Do not install individual packages, use `pip --user`, or create a PATH shim.
 
+### PDF Report Not Generated (WeasyPrint / Pango)
+
+**Symptom:** `google_report.py --format all` writes the HTML and XLSX reports
+but no PDF, and prints a warning such as `WeasyPrint is installed but could
+not load its system libraries (Pango, GObject)` or `cannot load library
+'libgobject-2.0-0': dlopen(...)`.
+
+**Cause:** WeasyPrint renders PDFs with the Pango and GObject system
+libraries, which pip does not install. The HTML and XLSX reports do not need
+them and are still written.
+
+**Solution:** install Pango, then run the report again.
+
+macOS (Homebrew):
+```bash
+brew install pango
+```
+
+Debian/Ubuntu:
+```bash
+sudo apt install libpango-1.0-0 libpangoft2-1.0-0
+```
+
+Windows (MSYS2): `pacman -S mingw-w64-ucrt-x86_64-pango`.
+
+The runtime adds Homebrew's `lib` directory (`/opt/homebrew/lib` or
+`/usr/local/lib`) to the library search path itself, so there is no need to
+export `DYLD_FALLBACK_LIBRARY_PATH`.
+
+### Launcher Says "SEO-PL runtime is not ready" From a Plain Shell
+
+**Symptom:** `/seo-pl setup` has finished, but running
+`~/.claude/plugins/cache/<marketplace>/seo-pl/<version>/scripts/seo-pl run ...`
+from a terminal or the Bash tool reports `SEO-PL runtime is not ready`.
+
+**Solution:** update to a release that includes the fix: the launcher now
+finds the plugin data directory (`~/.claude/plugins/data/seo-pl-<marketplace>`)
+from its own install path, so `CLAUDE_PLUGIN_ROOT` and `CLAUDE_PLUGIN_DATA`
+no longer have to be exported. On older releases, export both by hand:
+
+```bash
+export CLAUDE_PLUGIN_ROOT=~/.claude/plugins/cache/<marketplace>/seo-pl/<version>
+export CLAUDE_PLUGIN_DATA=~/.claude/plugins/data/seo-pl-<marketplace>
+```
+
 ### requirements.txt Not Found
 
 **Symptom:** `No such file: requirements.txt` after install

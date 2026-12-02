@@ -8917,7 +8917,12 @@ def main():
     )
 
     if result.get("error"):
-        print(f"Error: {result['error']}", file=sys.stderr)
+        if result.get("files"):
+            # A missing optional format (often the PDF on a Mac without Pango)
+            # must not read as if the whole report failed.
+            print(f"Warning: {result['error']} The other requested formats were written.", file=sys.stderr)
+        else:
+            print(f"Error: {result['error']}", file=sys.stderr)
 
     if args.json:
         print(json.dumps(result, indent=2))
