@@ -18,6 +18,7 @@ SEO-PL is a Claude Code skill that runs on your local machine. It has no telemet
 | `commoncrawl_graph.py` | Common Crawl (`index.commoncrawl.org`, `data.commoncrawl.org`) | Nothing about your site: the public web-graph files are downloaded and filtered on your machine | Every full audit (the `seo-pl-backlinks` agent always runs) and `/seo-pl backlinks` |
 | WebSearch and WebFetch (Claude Code tools) | The search and fetch backend of your Claude Code session | Search queries built from the audited site's brand, topics and keywords, and the URLs fetched | Full audits (`seo-pl-geo`, `seo-pl-cluster`, `seo-pl-sxo`) and commands that research the SERP |
 | `keyword_discover.py --autocomplete` | `suggestqueries.google.com` and `ac.duckduckgo.com` | Up to 15 queries: seed keywords taken from the crawled site (or passed with `--seeds`) and question variants of them | Opt-in only. The flag is off by default, and the skills pass it only after you agree in the conversation |
+| `pl_page_facts.py` / `pl_site_checks.py --verify-krs` | Official KRS register (`api-krs.ms.gov.pl`) | Only the KRS number found on the audited site | Polish legal and trust checks (`seo-pl-legal`) |
 | `domain_history.py` | WHOIS: the system `whois` binary, or `whois.iana.org` and the registry's WHOIS server on port 43 | The domain name | Only when this script is run; no audit runs it by default |
 
 ## Extension APIs

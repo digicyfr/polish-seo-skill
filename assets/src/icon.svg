@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- SEO-PL listing icon. Render: rsvg-convert -w 1024 -h 1024 assets/src/icon.svg -o .claude-plugin/icon.png -->
+  <defs>
+    <clipPath id="lens"><circle cx="440" cy="400" r="215"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e3a5f"/>
+      <stop offset="1" stop-color="#0f1117"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- handle -->
+  <line x1="600" y1="560" x2="790" y2="750" stroke="#b8860b" stroke-width="78" stroke-linecap="round"/>
+  <!-- lens: Polish white and red -->
+  <g clip-path="url(#lens)">
+    <rect x="200" y="160" width="480" height="240" fill="#ffffff"/>
+    <rect x="200" y="400" width="480" height="260" fill="#dc143c"/>
+  </g>
+  <!-- rising bars in the white half -->
+  <g fill="#1e3a5f">
+    <rect x="350" y="322" width="44" height="58" rx="6"/>
+    <rect x="416" y="286" width="44" height="94" rx="6"/>
+    <rect x="482" y="250" width="44" height="130" rx="6"/>
+  </g>
+  <circle cx="440" cy="400" r="215" fill="none" stroke="#ffffff" stroke-width="44"/>
+  <text x="512" y="935" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="150" letter-spacing="6" fill="#ffffff">SEO-PL</text>
+</svg>

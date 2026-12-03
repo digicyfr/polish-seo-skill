@@ -238,6 +238,17 @@ powershell -ExecutionPolicy Bypass -File polish-seo-skill\install.ps1
 /seo-pl audit https://example.com            # any site, report in English
 ```
 
+## What it runs and which servers it contacts
+
+SEO-PL runs Python scripts from its `scripts/` folder in a private virtual environment, and two hooks: `pretool-guard.py`, which stops it from reading key files or sending secrets to SEO APIs, and `validate-schema.py`, which checks JSON-LD after an edit. It has no telemetry. Reports are saved as files on your machine.
+
+- **The sites you audit.** It fetches the URLs you name and the pages it crawls on those sites. Claude Code's own WebSearch and WebFetch tools are used for search checks.
+- **With no keys:** Common Crawl (`index.commoncrawl.org`, `data.commoncrawl.org`) for public link data in every full audit. The Polish legal check sends only the KRS number found on the site to the official KRS register (`api-krs.ms.gov.pl`). The first run installs Python packages from PyPI (`pypi.org`, `files.pythonhosted.org`).
+- **Only after you agree:** Google and DuckDuckGo autocomplete (`suggestqueries.google.com`, `ac.duckduckgo.com`) for keyword ideas.
+- **Only when you add your own key or account:** Google Search Console, GA4, CrUX, PageSpeed, Indexing, Natural Language, Gemini and Ads (`*.googleapis.com`, `accounts.google.com`), Bing Webmaster (`ssl.bing.com`), IndexNow (`api.indexnow.org`), Moz (`api.moz.com`), Keywords Everywhere (`openpagerank.keywordseverywhere.com`), DataForSEO (`api.dataforseo.com`), Firecrawl (`api.firecrawl.dev`) and PostHog (`mcp.posthog.com`). The optional Lighthouse check runs a pinned `npx` package from `registry.npmjs.org`.
+
+The full list, with what is sent to each service, is in [PRIVACY.md](PRIVACY.md). The same hosts are declared under `network.hosts` in `.claude-plugin/plugin.json`.
+
 ## FAQ
 
 <details>
