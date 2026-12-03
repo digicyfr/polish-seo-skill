@@ -7,6 +7,7 @@
 - The delivery/payment legal link (`dostawa_platnosci`) must have an anchor or last path segment that reads like a policy page ("Dostawa i płatności", `/koszty-wysylki`), so service pages that mention delivery platforms or payment gateways no longer match.
 - The `seo-pl` launcher works from a plain shell (terminal, Bash tool): it infers the plugin data directory (`~/.claude/plugins/data/<plugin>-<marketplace>`) from its install path in `~/.claude/plugins/cache/`, so `CLAUDE_PLUGIN_ROOT` and `CLAUDE_PLUGIN_DATA` no longer need exporting.
 - `google_report.py`: when the PDF cannot be made (WeasyPrint without Pango) but other formats were written, the CLI prints a warning that says so. `docs/TROUBLESHOOTING.md` covers `brew install pango`.
+- Ready for the Claude plugin directory: `plugin.json` declares the hosts the plugin reaches (`network.hosts`) and the `documentationUrl`, `supportUrl` and `privacyPolicyUrl` listing links. The README says what the plugin runs and which servers it contacts, and PRIVACY.md lists the KRS register lookup.
 
 ## 1.0.1 (2026-12-02)
 

@@ -9,6 +9,9 @@
   "license": "MIT",
   "homepage": "https://github.com/digicyfr/polish-seo-skill",
   "repository": "https://github.com/digicyfr/polish-seo-skill",
+  "documentationUrl": "https://github.com/digicyfr/polish-seo-skill#readme",
+  "supportUrl": "https://github.com/digicyfr/polish-seo-skill/issues",
+  "privacyPolicyUrl": "https://github.com/digicyfr/polish-seo-skill/blob/main/PRIVACY.md",
   "keywords": [
     "seo",
     "polish",
@@ -30,5 +33,36 @@
     "ceneo",
     "google-search-console",
     "backlinks"
-  ]
+  ],
+  "network": {
+    "hosts": [
+      "api-krs.ms.gov.pl",
+      "index.commoncrawl.org",
+      "data.commoncrawl.org",
+      "suggestqueries.google.com",
+      "ac.duckduckgo.com",
+      "whois.iana.org",
+      "accounts.google.com",
+      "oauth2.googleapis.com",
+      "www.googleapis.com",
+      "chromeuxreport.googleapis.com",
+      "searchconsole.googleapis.com",
+      "analyticsdata.googleapis.com",
+      "indexing.googleapis.com",
+      "language.googleapis.com",
+      "generativelanguage.googleapis.com",
+      "googleads.googleapis.com",
+      "status.search.google.com",
+      "ssl.bing.com",
+      "api.indexnow.org",
+      "api.moz.com",
+      "openpagerank.keywordseverywhere.com",
+      "api.dataforseo.com",
+      "api.firecrawl.dev",
+      "mcp.posthog.com",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "registry.npmjs.org"
+    ]
+  }
 }
