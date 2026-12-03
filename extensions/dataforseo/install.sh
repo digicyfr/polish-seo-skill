@@ -36,7 +36,7 @@ main() {
     if [ ! -d "${SEO_SKILL_DIR}" ]; then
         echo "✗ SEO-PL is not installed."
         echo "  Install it first:"
-        echo "    git clone --depth 1 --branch v1.0.1 https://github.com/digicyfr/polish-seo-skill.git"
+        echo "    git clone --depth 1 --branch v1.0.2 https://github.com/digicyfr/polish-seo-skill.git"
         echo "    bash polish-seo-skill/install.sh"
         exit 1
     fi

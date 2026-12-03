@@ -6,7 +6,7 @@ argument-hint: "[keyword file | topic]"
 license: MIT
 metadata:
   author: DigiCyfr
-  version: "1.0.1"
+  version: "1.0.2"
   category: seo
 ---
 

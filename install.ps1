@@ -144,7 +144,7 @@ $RepoUrl = "https://github.com/digicyfr/polish-seo-skill"
 # This default MUST be bumped on every release. CI guard
 # (tests/test_manifest_consistency.py) enforces this matches plugin.json.
 # Override: $env:SEO_PL_TAG = 'main'; .\install.ps1
-$RepoTag = if ($env:SEO_PL_TAG) { $env:SEO_PL_TAG } else { 'v1.0.1' }
+$RepoTag = if ($env:SEO_PL_TAG) { $env:SEO_PL_TAG } else { 'v1.0.2' }
 
 # Create directories
 New-Item -ItemType Directory -Force -Path $SkillDir | Out-Null

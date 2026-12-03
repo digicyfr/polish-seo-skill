@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 (2026-12-04)
 
 - `pl_site_checks.py` samples each page once: URLs that differ only in tracking parameters (`/contact?source=...`) count as one page, fetched at its canonical URL. On multilingual sites the Polish pages (`/pl` prefix or `lang=pl`) fill the sample first, starting from the Polish homepage.
 - `pl_site_checks.py` guesses "shop" only on real shop signals: a cart or checkout link, an add-to-cart control, a Product offer with a price, or a shop-only engine. `/products` pages and a BLIK mention no longer make an agency or B2B site a shop. `meta.shop_signals` lists what was found and where.

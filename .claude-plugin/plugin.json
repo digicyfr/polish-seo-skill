@@ -1,6 +1,6 @@
 {
   "name": "seo-pl",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "SEO for Polish websites and every other site. 30 sub-skills (24 core + 1 orchestrator + 5 extension mirrors) and 20 sub-agents: technical SEO, Core Web Vitals, schema, content, AI search, local, e-commerce, backlinks and Search Console, plus a Polish layer: keyword inflection and city cases, KRS/NIP/REGON with the official register, regulamin, Omnibus, cookie consent, Polish directories, Allegro, Ceneo, BLIK and reports in Polish.",
   "author": {
     "name": "Azad Karipody Hamza, DigiCyfr, Cyfr sp. z o.o.",

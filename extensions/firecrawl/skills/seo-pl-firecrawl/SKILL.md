@@ -11,7 +11,7 @@ license: MIT
 compatibility: "Requires Firecrawl MCP server"
 metadata:
   author: DigiCyfr
-  version: "1.0.1"
+  version: "1.0.2"
   category: seo
 ---
 

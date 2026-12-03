@@ -11,7 +11,7 @@ compatibility: "Enhanced with DataForSEO Merchant API (optional)"
 metadata:
   author: DigiCyfr
   original_author: "Matej Marjanovic (Pro Hub Challenge)"
-  version: "1.0.1"
+  version: "1.0.2"
   category: seo
 ---
 

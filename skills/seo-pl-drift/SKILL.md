@@ -12,7 +12,7 @@ license: MIT
 metadata:
   author: DigiCyfr
   original_author: "Dan Colta (Pro Hub Challenge)"
-  version: "1.0.1"
+  version: "1.0.2"
   category: seo
 ---
 
