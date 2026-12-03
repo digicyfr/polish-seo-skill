@@ -12,6 +12,7 @@
   "documentationUrl": "https://github.com/digicyfr/polish-seo-skill#readme",
   "supportUrl": "https://github.com/digicyfr/polish-seo-skill/issues",
   "privacyPolicyUrl": "https://github.com/digicyfr/polish-seo-skill/blob/main/PRIVACY.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "seo",
     "polish",
