@@ -13,7 +13,7 @@ license: MIT
 metadata:
   author: puneetindersingh
   original_author: puneetindersingh
-  version: "1.0.1"
+  version: "1.0.2"
   category: seo
 ---
 

@@ -36,7 +36,7 @@ claude
 4. Re-run the installer from a pinned release tag after inspecting `install.sh`:
 
 ```bash
-git clone --depth 1 --branch v1.0.1 https://github.com/digicyfr/polish-seo-skill.git
+git clone --depth 1 --branch v1.0.2 https://github.com/digicyfr/polish-seo-skill.git
 cat polish-seo-skill/install.sh
 bash polish-seo-skill/install.sh
 ```
@@ -127,7 +127,7 @@ ls ~/.claude/skills/seo-pl/requirements.txt
 
 If missing, download it directly:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/digicyfr/polish-seo-skill/v1.0.1/requirements.txt \
+curl -fsSL https://raw.githubusercontent.com/digicyfr/polish-seo-skill/v1.0.2/requirements.txt \
   -o ~/.claude/skills/seo-pl/requirements.txt
 ```
 

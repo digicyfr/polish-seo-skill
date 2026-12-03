@@ -12,7 +12,7 @@ main() {
     # This default MUST be bumped on every release. CI guard
     # (tests/test_manifest_consistency.py) enforces this matches plugin.json.
     # Override: SEO_PL_TAG=main bash install.sh
-    REPO_TAG="${SEO_PL_TAG:-v1.0.1}"
+    REPO_TAG="${SEO_PL_TAG:-v1.0.2}"
 
     echo "════════════════════════════════════════"
     echo "║   SEO-PL - Installer             ║"

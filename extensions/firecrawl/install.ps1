@@ -18,7 +18,7 @@ $McpConfigFile = "$env:USERPROFILE\.claude.json"
 if (-not (Test-Path $SeoSkillDir)) {
     Write-Host "x SEO-PL is not installed." -ForegroundColor Red
     Write-Host "  Install it first:"
-    Write-Host "    git clone --depth 1 --branch v1.0.1 https://github.com/digicyfr/polish-seo-skill.git"
+    Write-Host "    git clone --depth 1 --branch v1.0.2 https://github.com/digicyfr/polish-seo-skill.git"
     Write-Host "    powershell -ExecutionPolicy Bypass -File polish-seo-skill\install.ps1"
     exit 1
 }
